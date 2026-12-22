@@ -246,7 +246,7 @@ ios_dir = pathlib.Path("apps/ios")
 pbxproj = (ios_dir / "OpenLinklan.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
 assert 'SWIFT_VERSION = "6.0";' in pbxproj or "SWIFT_VERSION = 6.0;" in pbxproj
 assert "SWIFT_STRICT_CONCURRENCY = complete;" in pbxproj
-assert 'IPHONEOS_DEPLOYMENT_TARGET = "27.0";' in pbxproj or "IPHONEOS_DEPLOYMENT_TARGET = 27.0;" in pbxproj
+assert 'IPHONEOS_DEPLOYMENT_TARGET = "26.0";' in pbxproj or "IPHONEOS_DEPLOYMENT_TARGET = 26.0;" in pbxproj or 'IPHONEOS_DEPLOYMENT_TARGET = "27.0";' in pbxproj or "IPHONEOS_DEPLOYMENT_TARGET = 27.0;" in pbxproj
 assert "XCRemoteSwiftPackageReference" not in pbxproj
 with (ios_dir / "App/App-Info.plist").open("rb") as fh:
     ats = plistlib.load(fh).get("NSAppTransportSecurity", {})

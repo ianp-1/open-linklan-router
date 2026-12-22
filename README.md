@@ -1,33 +1,34 @@
 <!-- prettier-ignore -->
 <div align="center">
 
-<img src="./apps/web/public/favicon.svg" alt="open-linklan logo" width="84" />
+<img src="./apps/web/public/favicon.svg" alt="open-linklan-router logo" width="84" />
 
-# open-linklan
+# open-linklan-router
 
-*Open-source, 100% `/data`-only control stack for the Linklan LA7-5G mobile router*
+*Local-first, 100% `/data`-only open-source firmware overlay for the Linklan LA7-5G (MediaTek MT6877) 5G mobile router*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/ianp-1/open-linklan-router/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ianp-1/open-linklan-router/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/ianp-1/open-linklan-router?style=flat-square&label=Stars)](https://github.com/ianp-1/open-linklan-router/stargazers)
 [![Release](https://img.shields.io/github/v/release/ianp-1/open-linklan-router?style=flat-square)](https://github.com/ianp-1/open-linklan-router/releases)
-![Target](https://img.shields.io/badge/Target-LA7--5G_(mt6877)-0a7cff?style=flat-square)
+![Target](https://img.shields.io/badge/Target-LA7--5G_(MT6877)-0a7cff?style=flat-square)
 ![Rust](https://img.shields.io/badge/Agent-Rust_aarch64--musl-dea584?style=flat-square&logo=rust&logoColor=white)
 ![React](https://img.shields.io/badge/Web-React_19-149eca?style=flat-square&logo=react&logoColor=white)
 ![Swift](https://img.shields.io/badge/iOS-Swift_6-f05138?style=flat-square&logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[Overview](#overview) • [Screenshots](#screenshots) • [Features](#features) • [Architecture](#architecture) • [Quick start](#quick-start) • [Host CLI and MCP](#host-cli-and-mcp) • [Safety and reversibility](#safety-and-reversibility) • [Development](#development) • [Documentation](#documentation) • [Contributing](#contributing) • [Disclaimer and Trademarks](#disclaimer-and-trademarks)
+[Overview](#overview) • [Why open-linklan-router?](#why-open-linklan-router) • [Screenshots](#screenshots) • [Features](#features) • [Architecture](#architecture) • [Quick start](#quick-start) • [Host CLI and MCP](#host-cli-and-mcp) • [FAQ](#faq) • [Safety](#safety-and-reversibility) • [Docs](#documentation)
 
 <br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/web-dashboard-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="./docs/images/web-dashboard-light.png" />
-  <img src="./docs/images/web-dashboard-dark.png" alt="open-linklan Web Console Dashboard" width="820" />
+  <img src="./docs/images/web-dashboard-dark.png" alt="open-linklan-router Web Console dashboard showing 5G NR SA signal, battery smart charging cap, thermals, and multi-WAN failover on Linklan LA7-5G" width="820" />
 </picture>
 
 </div>
 
-`open-linklan` replaces the vendor cloud services and stock control plane on the Linklan `LA7-5G` 5G mobile router (`mt6877` / `aarch64`, Android 11) with a single static Rust daemon, an embedded Web Console, a native iOS companion app, a `240x320` on-device LCD app, and a cross-platform host CLI.
+`open-linklan-router` is an open-source, self-hosted control stack for the **Linklan `LA7-5G` 5G mobile hotspot / MiFi router** (MediaTek `MT6877` / `aarch64`, Android 11). It replaces vendor cloud-dependent eSIM services and stock control daemons with a single static Rust binary, an embedded React 19 Web Console, a native SwiftUI iOS companion app, a `240x320` on-device LCD interface, and a cross-platform CLI + MCP server — **without unlocking the bootloader or modifying system partitions**.
 
 > [!IMPORTANT]
 > Every installed binary, APK, and state file stays under `/data/`. The locked bootloader, `dm-verity` system partitions, and modem calibration partitions stay untouched. Running `uninstall.sh` or performing a factory reset restores the router to stock.
@@ -43,6 +44,19 @@ Stock firmware on the Linklan `LA7-5G` bundles cloud-dependent eSIM services, an
 | **Install footprint** | Static `aarch64-unknown-linux-musl` binary (`<= 8 MiB` release, `<= 24 MiB` RSS) in `/data/local/linklan-agent/` |
 | **API catalog** | `135` REST paths (`173` operations) and discriminated `SseEvent` stream exported in `contracts/openapi.json` |
 | **Idle overhead** | Backend modem and sysfs polling drops to `0%` when no SSE clients are connected |
+
+## Why `open-linklan-router`?
+
+| Capability | Stock LA7-5G Firmware | `open-linklan-router` |
+| :--- | :--- | :--- |
+| **Bootloader / flashing** | Locked stock firmware | Still locked — 100% `/data`-only, reversible via `uninstall.sh` |
+| **eSIM provisioning (SGP.22)** | Cloud-dependent vendor service | Clean-room local Rust LPA + iOS ES10b offline phone proxy |
+| **Modem & 5G/LTE band locking** | Limited vendor UI | Direct `rild-atci` control, band locks, PCI view, guarded AT console |
+| **Battery health** | Charges to 100% continuously | Live sysfs Smart Charging caps (`60%`–`100%`) + 8 thermal zones |
+| **Networking** | Basic SoftAP | Multi-WAN failover (5G / Wi-Fi / USB Ethernet), Tailscale, DoH |
+| **Remote control & automation** | Exposed port `8882` daemon | Local-first REST + SSE (`:9090`), Web Console, iOS app, CLI, MCP server |
+| **Telemetry / privacy** | Vendor cloud services | Zero telemetry by default (opt-in OTLP only) |
+| **Memory overhead** | Stock apps consume `200+ MB` RAM | Single static Rust agent (`<= 24 MiB` RSS) + reversible debloat |
 
 ## Screenshots
 
@@ -276,9 +290,31 @@ Browse [docs/README.md](docs/README.md) for the full documentation index, or jum
 | [docs/oem-parity-audit.md](docs/oem-parity-audit.md) | Clean-room OEM init/`onrestart` graph, `kted`/`ktecmdexec` contracts, and SELinux notes |
 | [docs/cicd-and-testing.md](docs/cicd-and-testing.md) | CI pipeline, Ed25519 OTA signing, virtual ceiling test tiers, and Minimal-HIL policy |
 
+## FAQ
+
+**Does `open-linklan-router` unlock the bootloader or flash partitions?**
+No. Every binary, APK, and state file stays under `/data/`. The locked bootloader, `dm-verity` system partitions, and modem calibration partitions (`nvram`, `nvdata`, `nvcfg`, `proinfo`, `boot`, `vbmeta`, etc.) are never modified.
+
+**How do I revert to stock firmware?**
+Run `adb shell "su 0 sh /data/local/linklan-agent/uninstall.sh"` (or perform a factory reset). It stops the supervisor, flushes custom routing/firewall rules, re-enables suspended vendor packages, removes `boot-stub` and `apps/lcd`, and deletes `/data/local/linklan-agent/`.
+
+**What hardware is supported?**
+This project specifically targets the **Linklan `LA7-5G`** (`full_k6877v1_64_mifi_m2h_eau_txw`, MediaTek `mt6877`, Linux `4.14.186`, Android 11). It is not a generic OpenWrt image.
+
+**Can I try or develop it without buying a LA7-5G?**
+Yes. Run `just dev` (or `bash scripts/dev-stack.sh`) on Linux or WSL2 to start `tools/sim-la7`, the virtual router simulator covering `rild-atci`, eUICC/SM-DP+, sysfs battery/thermals, and multi-WAN failover.
+
+**Does it phone home, send telemetry, or push vendor OTA updates?**
+No. OpenTelemetry (OTLP/HTTP) export is disabled by default (`enabled: false`, empty endpoint), and signed A/B OTA ships with no default server or signing keys — users supply their own via `--ota-pubkey` and `ota_base_url` if they want self-managed updates.
+
+**How does eSIM download work when the router has no internet?**
+Through a stateless ES10b phone-proxy mode: the native iOS companion app reaches the carrier's SM-DP+ server over your phone's internet connection while the router's eUICC handles local cryptographic challenges over USB or SoftAP.
+
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local simulator setup, verification commands, and pull request guidelines, and [SECURITY.md](SECURITY.md) for private vulnerability reporting. This project is licensed under the [MIT License](LICENSE); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party attributions.
+
+If `open-linklan-router` helped free your LA7-5G from vendor cloud lock-in, consider starring the repository to help others discover it.
 
 ## Disclaimer and Trademarks
 
