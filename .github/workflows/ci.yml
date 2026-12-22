@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v bun >/dev/null 2>&1; then
-            curl -fsSL https://bun.sh/install | bash -s "bun-v1.2.15"
+            curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
             export PATH="${HOME}/.bun/bin:${PATH}"
             echo "${HOME}/.bun/bin" >> "${GITHUB_PATH}"
           fi

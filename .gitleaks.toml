@@ -1,4 +1,15 @@
 [extend]
 useDefault = true
 
-# Add exact path/regex allowlists here only for verified synthetic test fixtures.
+# Exact path/regex allowlists for verified synthetic unit-test fixtures (not real credentials).
+[[allowlists]]
+description = "Synthetic AES-GCM test key in forward_sinks.rs unit test"
+condition = "AND"
+paths = ['^apps/api/src/services/forward_sinks\.rs$']
+regexes = ['0123456789abcdef0123456789abcdef']
+
+[[allowlists]]
+description = "Synthetic redaction test token in ObservabilityTests.swift"
+condition = "AND"
+paths = ['^apps/ios/Tests/ObservabilityTests\.swift$']
+regexes = ['MATCH-XYZ-789']
