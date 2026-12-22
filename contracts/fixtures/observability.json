@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "endpoint": "https://otel.example.test",
+  "service_name": "linklan-agent",
+  "traces_enabled": true,
+  "logs_enabled": true,
+  "metrics_enabled": true,
+  "log_level": "debug",
+  "metrics_interval_s": 60,
+  "headers_configured": false,
+  "header_keys": [],
+  "last_export_ok_at": null,
+  "last_error": null,
+  "exported_spans": 0,
+  "exported_logs": 0,
+  "exported_metrics": 0,
+  "dropped_items": 0,
+  "env_override": false
+}

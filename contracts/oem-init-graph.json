@@ -1,0 +1,6167 @@
+{
+  "schema_version": 1,
+  "source": "clean-room metadata extracted from LA7-5G init *.rc files (no raw OEM lines, secrets, MACs, or PII)",
+  "summary": {
+    "rc_file_count": 191,
+    "service_count": 214,
+    "critical_service_count": 4,
+    "onrestart_service_count": 11,
+    "missing_import_count": 36
+  },
+  "wpa_supplicant_config": {
+    "present_path": "/vendor/etc/wifi/wpa_supplicant.conf",
+    "absent_legacy_path": "/system/etc/wifi/wpa_supplicant.conf"
+  },
+  "kted_contract": {
+    "service_name": "kted",
+    "source_rc": "vendor/etc/init/init.kte.rc",
+    "binary": "/system/bin/kted",
+    "class": [
+      "main"
+    ],
+    "user": "root",
+    "group": [
+      "system"
+    ],
+    "critical": false,
+    "oneshot": false,
+    "disabled": false,
+    "socket_path": "/data/skte",
+    "socket_declared_in_rc": false,
+    "binder_service": "kte.nativeserver",
+    "exec_services": [
+      "kteexeccmd",
+      "kteexeccmd1"
+    ],
+    "exec_rc": "system/etc/init/ktecmdexec.rc",
+    "exec_triggers": [
+      "property:sys.kte.exec.su1=*",
+      "property:sys.kte.exec.su=*"
+    ],
+    "dangling_imports": [
+      "/vendor/etc/init/init.ktecustom.rc"
+    ],
+    "protected_paths": [
+      "/system/bin/kted",
+      "/system/bin/ktecmdexec",
+      "/data/skte"
+    ]
+  },
+  "missing_imports": [
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/system/etc/init/art_apex_boot_integrity.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/system/etc/init/hw/init.stnfc.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/vendor/etc/init/android.hardware.boot@1.1-service-lazy.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/vendor/etc/init/hw/init.stnfc.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/vendor/etc/init/microtrust.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/vendor/etc/init/trustonic.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/factory_init.rc",
+      "target": "/vendor/etc/init/vendor.mediatek.hardware.thp@1.0-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/init.mt6877.rc",
+      "target": "/FWUpgradeInit.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/init.mt6877.rc",
+      "target": "/system/etc/init/hw/init.stnfc.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/init.mt6877.rc",
+      "target": "/vendor/etc/init/hw/init.stnfc.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/meta_init.rc",
+      "target": "/system/etc/init/art_apex_boot_integrity.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/meta_init.rc",
+      "target": "/vendor/etc/init/android.hardware.boot@1.1-service-lazy.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/meta_init.rc",
+      "target": "/vendor/etc/init/microtrust.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/meta_init.rc",
+      "target": "/vendor/etc/init/trustonic.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/system/etc/init/logd_e.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/system/etc/init/storagemanagerd.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.trustonic.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.lite.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.mtee.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustkernel.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustonic.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek-lazy.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/android.hardware.nfc@1.2-service-st.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/merged_hal_service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/spm_script.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/storageproxyd.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/tee.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/vendor.mediatek.hardware.keyinstall@1.0-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/vendor.mediatek.hardware.keymanage@1.0-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice-lazy.rc"
+    },
+    {
+      "from": "vendor/etc/init/hw/multi_init.rc",
+      "target": "/vendor/etc/init/vendor.microtrust.hardware.capi@2.0-service.rc"
+    },
+    {
+      "from": "vendor/etc/init/init.kte.rc",
+      "target": "/vendor/etc/init/init.ktecustom.rc"
+    }
+  ],
+  "services": {
+    "adbd": {
+      "files": [
+        "system/etc/init/hw/init.usb.rc",
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/apex/com.android.adbd/bin/adbd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": true,
+      "sockets": [
+        {
+          "name": "adbd",
+          "type": "seqpacket",
+          "perm": "660",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:ro.boot.usbconfig=<REDACTED>",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.usb.config=<REDACTED>",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.usb.config=<REDACTED>",
+          "action": "stop"
+        },
+        {
+          "event": "property:sys.usb.config=gs1gs3",
+          "action": "start"
+        },
+        {
+          "event": "property:vendor.usb.ffs.ready=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "aee-reinit": {
+      "files": [
+        "system_ext/etc/init/aee_aed.rc"
+      ],
+      "binary": "/system_ext/bin/aee_aed",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=1",
+          "action": "start"
+        }
+      ]
+    },
+    "aee.log-1-0": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.aee@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.aee@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "debuggerd"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "aee_aed": {
+      "files": [
+        "system_ext/etc/init/aee_aed.rc"
+      ],
+      "binary": "/system_ext/bin/aee_aed",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [
+        "root",
+        "readproc",
+        "system",
+        "debuggerd",
+        "log",
+        "package_info"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "aee_aed64": {
+      "files": [
+        "system_ext/etc/init/aee_aed64.rc"
+      ],
+      "binary": "/system_ext/bin/aee_aed64",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [
+        "root",
+        "readproc",
+        "system",
+        "debuggerd",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "aee_aedv": {
+      "files": [
+        "vendor/etc/init/aee_aedv.rc"
+      ],
+      "binary": "/vendor/bin/aee_aedv",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [
+        "root",
+        "readproc",
+        "system",
+        "debuggerd",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "aee_aedv64": {
+      "files": [
+        "vendor/etc/init/aee_aedv64.rc"
+      ],
+      "binary": "/vendor/bin/aee_aedv64",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [
+        "root",
+        "readproc",
+        "system",
+        "debuggerd",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "aee_set_md_ver_prop": {
+      "files": [
+        "system_ext/etc/init/aee_aed.rc"
+      ],
+      "binary": "/system_ext/bin/aee",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:gsm.version.baseband=*",
+          "action": "start"
+        }
+      ]
+    },
+    "aeedump": {
+      "files": [
+        "system_ext/etc/init/aee_aed.rc"
+      ],
+      "binary": "/system_ext/bin/aee",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.aeev.slog_dump=1",
+          "action": "start"
+        }
+      ]
+    },
+    "agpsd": {
+      "files": [
+        "vendor/etc/init/mtk_agpsd_p.rc"
+      ],
+      "binary": "/vendor/bin/mtk_agpsd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "gps",
+      "group": [
+        "gps",
+        "radio",
+        "inet",
+        "sdcard_r",
+        "sdcard_rw",
+        "misc",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "agpsd",
+          "type": "stream",
+          "perm": "660",
+          "user": "gps",
+          "group": "system"
+        },
+        {
+          "name": "agpsd2",
+          "type": "stream",
+          "perm": "660",
+          "user": "gps",
+          "group": "inet"
+        },
+        {
+          "name": "agpsd3",
+          "type": "stream",
+          "perm": "660",
+          "user": "gps",
+          "group": "inet"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "akmd8963": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.project.rc"
+      ],
+      "binary": "/system/bin/akmd8963",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "anrdump": {
+      "files": [
+        "system_ext/etc/init/aee_aed.rc"
+      ],
+      "binary": "/system_ext/bin/aee",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "apexd": {
+      "files": [
+        "system/etc/init/apexd.rc"
+      ],
+      "binary": "/system/bin/apexd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs-data",
+          "action": "start"
+        }
+      ]
+    },
+    "apexd-bootstrap": {
+      "files": [
+        "system/etc/init/apexd.rc"
+      ],
+      "binary": "/system/bin/apexd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "apexd-snapshotde": {
+      "files": [
+        "system/etc/init/apexd.rc"
+      ],
+      "binary": "/system/bin/apexd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "atci_service": {
+      "files": [
+        "vendor/etc/init/atci_service.rc"
+      ],
+      "binary": "/vendor/bin/atci_service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "root",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "atci-service",
+          "type": "stream",
+          "perm": "660",
+          "user": "radio",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.service.atci.autostart=1",
+          "action": "start"
+        },
+        {
+          "event": "property:ro.build.type=eng",
+          "action": "start"
+        }
+      ]
+    },
+    "atci_service_sys": {
+      "files": [
+        "system/etc/init/atci_service_sys.rc"
+      ],
+      "binary": "/system/bin/atci_service_sys",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "root",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.service.atci.autostart=1",
+          "action": "start"
+        },
+        {
+          "event": "property:ro.build.type=eng",
+          "action": "start"
+        }
+      ]
+    },
+    "atcid-daemon-u": {
+      "files": [
+        "vendor/etc/init/atcid.rc"
+      ],
+      "binary": "/vendor/bin/atcid",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal",
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "radio",
+        "system",
+        "media",
+        "bluetooth",
+        "wifi"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "adb_atci_socket",
+          "type": "stream",
+          "perm": "660",
+          "user": "radio",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.service.atci.atm_mode=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.vendor.service.atci.autostart=1",
+          "action": "start"
+        }
+      ]
+    },
+    "audio-daemon": {
+      "files": [
+        "vendor/etc/init/audiocmdservice_atci.rc"
+      ],
+      "binary": "/vendor/bin/audiocmdservice_atci",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "audio"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "atci-audio",
+          "type": "stream",
+          "perm": "666",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "audio-hal-2-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.audioserver=running",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "stop"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "audioserver": {
+      "files": [
+        "system/etc/init/audioserver.rc"
+      ],
+      "binary": "/system/bin/audioserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "audioserver",
+      "group": [
+        "audio",
+        "camera",
+        "drmrpc",
+        "media",
+        "mediadrm",
+        "net_bt",
+        "net_bt_admin",
+        "net_bw_acct",
+        "wakelock",
+        "system",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "vendor.audio-hal"
+        },
+        {
+          "action": "restart",
+          "target": "vendor.audio-hal-4-0-msd"
+        },
+        {
+          "action": "restart",
+          "target": "vendor.audio-hal-2-0"
+        },
+        {
+          "action": "restart",
+          "target": "audio-hal-2-0"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_reset_main",
+          "action": "restart"
+        },
+        {
+          "event": "property:vts.native_server.on=0",
+          "action": "start"
+        },
+        {
+          "event": "property:vts.native_server.on=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "batterywarning": {
+      "files": [
+        "system/etc/init/batterywarning.rc"
+      ],
+      "binary": "/system/bin/batterywarning",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=1",
+          "action": "start"
+        }
+      ]
+    },
+    "blank_screen": {
+      "files": [
+        "system/etc/init/blank_screen.rc"
+      ],
+      "binary": "/system/bin/blank_screen",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "bluetooth-1-0": {
+      "files": [
+        "vendor/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.bluetooth@1.0-service-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "bluetooth",
+      "group": [
+        "bluetooth"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vts.native_server.on=<REDACTED>",
+          "action": "start"
+        },
+        {
+          "event": "property:vts.native_server.on=<REDACTED>",
+          "action": "stop"
+        }
+      ]
+    },
+    "boa": {
+      "files": [
+        "vendor/etc/init/init.kte.rc"
+      ],
+      "binary": "/system/bin/boa",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "bootanim": {
+      "files": [
+        "system/etc/init/bootanim.rc"
+      ],
+      "binary": "/system/bin/bootanimation",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation",
+        "core"
+      ],
+      "user": "graphics",
+      "group": [
+        "graphics",
+        "audio"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        },
+        {
+          "event": "userspace-reboot-fs-remount",
+          "action": "start"
+        }
+      ]
+    },
+    "bootlogoupdater": {
+      "files": [
+        "system/etc/init/bootlogoupdater.rc"
+      ],
+      "binary": "/system/bin/boot_logo_updater",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": null,
+      "group": [
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boottrace": {
+      "files": [
+        "system/etc/init/atrace.rc"
+      ],
+      "binary": "/system/bin/atrace",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.debug.atrace.boottrace=1",
+          "action": "start"
+        }
+      ]
+    },
+    "boringssl_self_test32": {
+      "files": [
+        "system/etc/init/hw/init.rc"
+      ],
+      "binary": "/system/bin/boringssl_self_test32",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boringssl_self_test32_vendor": {
+      "files": [
+        "vendor/etc/init/boringssl_self_test.rc"
+      ],
+      "binary": "/vendor/bin/boringssl_self_test32",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boringssl_self_test64": {
+      "files": [
+        "system/etc/init/hw/init.rc"
+      ],
+      "binary": "/system/bin/boringssl_self_test64",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boringssl_self_test64_vendor": {
+      "files": [
+        "vendor/etc/init/boringssl_self_test.rc"
+      ],
+      "binary": "/vendor/bin/boringssl_self_test64",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boringssl_self_test_apex32": {
+      "files": [
+        "system/etc/init/hw/init.rc"
+      ],
+      "binary": "/apex/com.android.conscrypt/bin/boringssl_self_test32",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "boringssl_self_test_apex64": {
+      "files": [
+        "system/etc/init/hw/init.rc"
+      ],
+      "binary": "/apex/com.android.conscrypt/bin/boringssl_self_test64",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "bpfloader": {
+      "files": [
+        "system/etc/init/bpfloader.rc"
+      ],
+      "binary": "/system/bin/bpfloader",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "load_bpf_programs",
+          "action": "start"
+        }
+      ]
+    },
+    "bsplogstart": {
+      "files": [
+        "system/etc/init/mobile_log_d.rc"
+      ],
+      "binary": "/system/bin/mobile_log_d",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.MB.ftrace.log=bsp",
+          "action": "start"
+        }
+      ]
+    },
+    "bt_dump": {
+      "files": [
+        "vendor/etc/init/init_connectivity.rc"
+      ],
+      "binary": "/vendor/bin/bt_dump",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "sdcard_rw",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=2",
+          "action": "start"
+        }
+      ]
+    },
+    "bugreport": {
+      "files": [
+        "vendor/etc/init/hw/init.mt6877.rc"
+      ],
+      "binary": "/system/bin/dumpstate",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "bugreportd": {
+      "files": [
+        "system/etc/init/dumpstate.rc"
+      ],
+      "binary": "/system/bin/dumpstate",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "camerahalserver": {
+      "files": [
+        "vendor/etc/init/camerahalserver.rc"
+      ],
+      "binary": "/vendor/bin/hw/camerahalserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "cameraserver",
+      "group": [
+        "audio",
+        "camera",
+        "input",
+        "drmrpc",
+        "sdcard_rw",
+        "system",
+        "media",
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "camerapostalgo": {
+      "files": [
+        "system/etc/init/camerapostalgo.rc"
+      ],
+      "binary": "/system/bin/camerapostalgo",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "cameraserver",
+      "group": [
+        "camera",
+        "input",
+        "system",
+        "media",
+        "graphics",
+        "sdcard_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "cameraserver": {
+      "files": [
+        "system/etc/init/cameraserver.rc"
+      ],
+      "binary": "/system/bin/cameraserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "cameraserver",
+      "group": [
+        "audio",
+        "camera",
+        "input",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "capi-2-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "ccci3_mdinit": {
+      "files": [
+        "vendor/etc/init/init.cccimdinit.rc"
+      ],
+      "binary": "/vendor/bin/ccci_mdinit",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "ccci_mdinit": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.modem.rc",
+        "vendor/etc/init/init.cccimdinit.rc"
+      ],
+      "binary": "/vendor/bin/ccci_mdinit",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "ccci_rpcd": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.modem.rc"
+      ],
+      "binary": "/vendor/bin/ccci_rpcd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "radio",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "clear-bcb": {
+      "files": [
+        "system/etc/init/uncrypt.rc"
+      ],
+      "binary": "/system/bin/uncrypt",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "uncrypt",
+          "type": "stream",
+          "perm": "600",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "conninfra_loader": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.connectivity.rc",
+        "vendor/etc/init/hw/meta_init.connectivity.rc",
+        "vendor/etc/init/init_conninfra.rc"
+      ],
+      "binary": "/vendor/bin/conninfra_loader",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "connsyslogger": {
+      "files": [
+        "system/etc/init/consyslogger.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/system/bin/connsyslogger",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw",
+        "bluetooth",
+        "gps",
+        "wifi"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.em.dy.debug=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "console": {
+      "files": [
+        "system/etc/init/hw/init.rc",
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/system/bin/sh",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "shell",
+      "group": [
+        "shell",
+        "log",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "init && property:ro.debuggable=1",
+          "action": "start"
+        },
+        {
+          "event": "property:ro.debuggable=1",
+          "action": "start"
+        }
+      ]
+    },
+    "cppreopts": {
+      "files": [
+        "system/etc/init/cppreopts.rc"
+      ],
+      "binary": "/system/bin/cppreopts.sh",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "credstore": {
+      "files": [
+        "system/etc/init/credstore.rc"
+      ],
+      "binary": "/system/bin/credstore",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "credstore",
+      "group": [
+        "credstore"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "defaultcrypto": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_default_encryption",
+          "action": "start"
+        }
+      ]
+    },
+    "dplanner-2-0": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.dplanner@2.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.dplanner@2.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.zygote=<REDACTED>",
+          "action": "restart"
+        }
+      ]
+    },
+    "drm": {
+      "files": [
+        "system/etc/init/drmserver.rc"
+      ],
+      "binary": "/system/bin/drmserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "drm",
+      "group": [
+        "drm",
+        "system",
+        "inet",
+        "drmrpc",
+        "readproc",
+        "sdcard_rw",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "dualmdlogger": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/dualmdlogger",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "shell",
+        "system",
+        "radio",
+        "sdcard_rw",
+        "inet"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "dumpstate": {
+      "files": [
+        "system/etc/init/dumpstate.rc"
+      ],
+      "binary": "/system/bin/dumpstate",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "dumpstate",
+          "type": "stream",
+          "perm": "0660",
+          "user": "shell",
+          "group": "log"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "dumpstatez": {
+      "files": [
+        "system/etc/init/dumpstate.rc"
+      ],
+      "binary": "/system/bin/dumpstate",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "dumpstate",
+          "type": "stream",
+          "perm": "0660",
+          "user": "shell",
+          "group": "log"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "eara-io": {
+      "files": [
+        "vendor/etc/init/eara-io-service.rc"
+      ],
+      "binary": "/vendor/bin/eara_io_service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emdlogger1": {
+      "files": [
+        "system_ext/etc/init/emdlogger1.rc",
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/system/system_ext/bin/emdlogger1",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.em.dy.debug=1",
+          "action": "stop"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        }
+      ]
+    },
+    "emdlogger2": {
+      "files": [
+        "system_ext/etc/init/emdlogger2.rc",
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/emdlogger2",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emdlogger3": {
+      "files": [
+        "system_ext/etc/init/emdlogger3.rc",
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/emdlogger3",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emdlogger5": {
+      "files": [
+        "system_ext/etc/init/emdlogger5.rc",
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/emdlogger5",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emdlogger6": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/emdlogger6",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "system",
+        "shell",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emhidl_user": {
+      "files": [
+        "vendor/etc/init/em_hidl_user.rc"
+      ],
+      "binary": "/vendor/bin/em_hidl",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "bluetooth",
+        "radio",
+        "gps",
+        "system",
+        "nfc"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "emsvr": {
+      "files": [
+        "system/etc/init/em_svr.rc"
+      ],
+      "binary": "/system/bin/em_svr",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "bluetooth",
+        "system",
+        "everybody"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:ro.build.type=eng",
+          "action": "start"
+        }
+      ]
+    },
+    "emsvr_user": {
+      "files": [
+        "system/etc/init/em_svr.rc"
+      ],
+      "binary": "/system/bin/em_svr",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system",
+        "radio",
+        "diag",
+        "bluetooth",
+        "sdcard_rw",
+        "everybody"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:ro.build.type=user",
+          "action": "start"
+        },
+        {
+          "event": "property:ro.build.type=userdebug",
+          "action": "start"
+        }
+      ]
+    },
+    "encrypt": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_encryption",
+          "action": "start"
+        }
+      ]
+    },
+    "factory_no_image": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/vendor/bin/factory",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "radio",
+        "system",
+        "wifi",
+        "media",
+        "gps",
+        "audio",
+        "bluetooth",
+        "wakelock",
+        "nfc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "fuelgauged": {
+      "files": [
+        "vendor/etc/init/fuelgauged_init.rc",
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/vendor/bin/fuelgauged",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core",
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "charger",
+          "action": "start"
+        }
+      ]
+    },
+    "fuelgauged_nvram": {
+      "files": [
+        "vendor/etc/init/fuelgauged_nvram_init.rc"
+      ],
+      "binary": "/vendor/bin/fuelgauged_nvram",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "charger",
+          "action": "start"
+        }
+      ]
+    },
+    "fuse_usbotg": {
+      "files": [
+        "vendor/etc/init/hw/init.project.rc"
+      ],
+      "binary": "/system/bin/sdcard",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gatekeeperd": {
+      "files": [
+        "system/etc/init/gatekeeperd.rc"
+      ],
+      "binary": "/system/bin/gatekeeperd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "system",
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gbe": {
+      "files": [
+        "vendor/etc/init/gbe.rc"
+      ],
+      "binary": "/vendor/bin/gbe",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "boot",
+          "action": "start"
+        }
+      ]
+    },
+    "getgameserver": {
+      "files": [
+        "vendor/etc/init/getgameserver.rc"
+      ],
+      "binary": "/vendor/bin/getgameserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gnss_service": {
+      "files": [
+        "vendor/etc/init/android.hardware.gnss@2.1-service-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.gnss@2.1-service-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "gps"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gpu": {
+      "files": [
+        "system/etc/init/gpuservice.rc"
+      ],
+      "binary": "/system/bin/gpuservice",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "gpu_service",
+      "group": [
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gpu-1-0": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.gpu@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.gpu@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "gsid": {
+      "files": [
+        "system/etc/init/gsid.rc"
+      ],
+      "binary": "/system/bin/gsid",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root",
+        "system",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "health-hal-2-1": {
+      "files": [
+        "vendor/etc/init/android.hardware.health@2.1-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.health@2.1-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "charger",
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "heapprofd": {
+      "files": [
+        "system/etc/init/heapprofd.rc"
+      ],
+      "binary": "/system/bin/heapprofd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "nobody",
+      "group": [
+        "nobody",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "heapprofd",
+          "type": "stream",
+          "perm": "0666",
+          "user": "root",
+          "group": "root"
+        }
+      ],
+      "onrestart_actions": [
+        {
+          "action": "exec",
+          "target": "/system/bin/heapprofd"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "property:persist.heapprofd.enable=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.heapprofd.enable=<REDACTED>",
+          "action": "stop"
+        },
+        {
+          "event": "property:traced.lazy.heapprofd=1",
+          "action": "start"
+        }
+      ]
+    },
+    "hidl_memory": {
+      "files": [
+        "system/etc/init/android.hidl.allocator@1.0-service.rc"
+      ],
+      "binary": "/system/bin/hw/android.hidl.allocator@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        }
+      ]
+    },
+    "hostapd": {
+      "files": [
+        "vendor/etc/init/hostapd.android.rc"
+      ],
+      "binary": "/vendor/bin/hw/hostapd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "wifi",
+      "group": [
+        "wifi",
+        "net_raw",
+        "net_admin"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "hwservicemanager": {
+      "files": [
+        "system/etc/init/hwservicemanager.rc"
+      ],
+      "binary": "/system/bin/hwservicemanager",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "readproc"
+      ],
+      "critical": true,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "setprop",
+          "target": "hwservicemanager.ready"
+        },
+        {
+          "action": "class_restart",
+          "target": "main"
+        },
+        {
+          "action": "class_restart",
+          "target": "hal"
+        },
+        {
+          "action": "class_restart",
+          "target": "early_hal"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        }
+      ]
+    },
+    "idmap2d": {
+      "files": [
+        "system/etc/init/idmap2d.rc"
+      ],
+      "binary": "/system/bin/idmap2d",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "incidentd": {
+      "files": [
+        "system/etc/init/incidentd.rc"
+      ],
+      "binary": "/system/bin/incidentd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "incidentd",
+      "group": [
+        "incidentd",
+        "log",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "installd": {
+      "files": [
+        "system/etc/init/installd.rc"
+      ],
+      "binary": "/system/bin/installd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "iorapd": {
+      "files": [
+        "system/etc/init/iorapd.rc"
+      ],
+      "binary": "/system/bin/iorapd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "iorapd",
+      "group": [
+        "iorapd"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:ro.iorapd.enable=false",
+          "action": "stop"
+        }
+      ]
+    },
+    "ipsec_mon": {
+      "files": [
+        "vendor/etc/init/ipsec_mon.rc"
+      ],
+      "binary": "/vendor/bin/ipsec_mon",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "net_admin",
+        "net_raw",
+        "system",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "keyinstall-1-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "load_persist_props_action",
+          "action": "start"
+        },
+        {
+          "event": "load_persist_props_action",
+          "action": "stop"
+        },
+        {
+          "event": "post-fs",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_load_persist_props",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_load_persist_props",
+          "action": "stop"
+        }
+      ]
+    },
+    "keymaster_attestation-1-1": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "keystore": {
+      "files": [
+        "system/etc/init/keystore.rc"
+      ],
+      "binary": "/system/bin/keystore",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "keystore",
+      "group": [
+        "keystore",
+        "drmrpc",
+        "readproc",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "kpoc_charger": {
+      "files": [
+        "system/etc/init/kpoc_charger.rc"
+      ],
+      "binary": "/system/bin/kpoc_charger",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "charger"
+      ],
+      "user": null,
+      "group": [
+        "system",
+        "wakelock"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "charger",
+          "action": "start"
+        }
+      ]
+    },
+    "kted": {
+      "files": [
+        "vendor/etc/init/init.kte.rc"
+      ],
+      "binary": "/system/bin/kted",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "kteexeccmd": {
+      "files": [
+        "system/etc/init/ktecmdexec.rc"
+      ],
+      "binary": "/system/bin/ktecmdexec",
+      "has_dynamic_arg_exec": true,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.kte.exec.su=*",
+          "action": "start"
+        }
+      ]
+    },
+    "kteexeccmd1": {
+      "files": [
+        "system/etc/init/ktecmdexec.rc"
+      ],
+      "binary": "/system/bin/ktecmdexec",
+      "has_dynamic_arg_exec": true,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.kte.exec.su1=*",
+          "action": "start"
+        }
+      ]
+    },
+    "lbs_dbg": {
+      "files": [
+        "vendor/etc/init/hw/init.connectivity.rc"
+      ],
+      "binary": "/system/bin/lbs_dbg",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "gps",
+        "inet",
+        "misc",
+        "sdcard_rw",
+        "sdcard_r",
+        "media_rw",
+        "radio"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "lbs_dbg",
+          "type": "stream",
+          "perm": "660",
+          "user": "gps",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.em.dy.debug=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "lbs_hidl_service": {
+      "files": [
+        "vendor/etc/init/lbs_hidl_service.rc"
+      ],
+      "binary": "/vendor/bin/lbs_hidl_service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "gps",
+        "radio",
+        "inet",
+        "sdcard_r",
+        "sdcard_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "light-default": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "light-hal-2-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "lmkd": {
+      "files": [
+        "system/etc/init/lmkd.rc"
+      ],
+      "binary": "/system/bin/lmkd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "lmkd",
+      "group": [
+        "lmkd",
+        "system",
+        "readproc"
+      ],
+      "critical": true,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "lmkd",
+          "type": "seqpacket+passcred",
+          "perm": "0660",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        }
+      ]
+    },
+    "logcatd": {
+      "files": [
+        "system/etc/init/logcatd.rc"
+      ],
+      "binary": "/system/bin/logcatd",
+      "has_dynamic_arg_exec": true,
+      "class": [
+        "late_start"
+      ],
+      "user": "logd",
+      "group": [
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:logd.logpersistd.enable=<REDACTED>",
+          "action": "start"
+        },
+        {
+          "event": "property:logd.logpersistd.enable=<REDACTED>",
+          "action": "stop"
+        },
+        {
+          "event": "property:logd.logpersistd.enable=false",
+          "action": "stop"
+        },
+        {
+          "event": "property:logd.logpersistd=stop",
+          "action": "stop"
+        }
+      ]
+    },
+    "logd": {
+      "files": [
+        "system/etc/init/logd.rc"
+      ],
+      "binary": "/system/bin/logd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "logd",
+      "group": [
+        "logd",
+        "system",
+        "package_info",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "logd",
+          "type": "stream",
+          "perm": "0666",
+          "user": "logd",
+          "group": "logd"
+        },
+        {
+          "name": "logdr",
+          "type": "seqpacket",
+          "perm": "0666",
+          "user": "logd",
+          "group": "logd"
+        },
+        {
+          "name": "logdw",
+          "type": "dgram+passcred",
+          "perm": "0222",
+          "user": "logd",
+          "group": "logd"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        },
+        {
+          "event": "load_persist_props_action",
+          "action": "start"
+        },
+        {
+          "event": "post-fs",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_load_persist_props",
+          "action": "start"
+        }
+      ]
+    },
+    "logd-auditctl": {
+      "files": [
+        "system/etc/init/logd.rc"
+      ],
+      "binary": "/system/bin/auditctl",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "logd",
+      "group": [
+        "logd"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=1",
+          "action": "start"
+        }
+      ]
+    },
+    "logd-reinit": {
+      "files": [
+        "system/etc/init/logd.rc"
+      ],
+      "binary": "/system/bin/logd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "logd",
+      "group": [
+        "logd"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "load_persist_props_action",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_load_persist_props",
+          "action": "start"
+        }
+      ]
+    },
+    "loghidlsysservice": {
+      "files": [
+        "system/etc/init/loghidlsysservice.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/system/bin/loghidlsysservice",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "system",
+        "shell",
+        "radio"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "loghidlvendorservice": {
+      "files": [
+        "vendor/etc/init/hw/meta_init.rc",
+        "vendor/etc/init/loghidlvendorservice.rc"
+      ],
+      "binary": "/vendor/bin/loghidlvendorservice",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal",
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "system",
+        "shell",
+        "radio"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "lpdumpd": {
+      "files": [
+        "system/etc/init/lpdumpd.rc"
+      ],
+      "binary": "/system/bin/lpdumpd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.lpdumpd=start",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.lpdumpd=stop",
+          "action": "stop"
+        }
+      ]
+    },
+    "md_monitor": {
+      "files": [
+        "vendor/etc/init/md_monitor.rc"
+      ],
+      "binary": "/vendor/bin/md_monitor",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal",
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.mdmmonitor=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.vendor.mdmmonitor=1",
+          "action": "start"
+        }
+      ]
+    },
+    "mdlogger": {
+      "files": [
+        "system_ext/etc/init/mdlogger.rc",
+        "vendor/etc/init/hw/factory_init.rc"
+      ],
+      "binary": "/system/bin/mdlogger",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "shell",
+        "system",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mdnsd": {
+      "files": [
+        "system/etc/init/mdnsd.rc"
+      ],
+      "binary": "/system/bin/mdnsd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "mdnsr",
+      "group": [
+        "inet"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "mdnsd",
+          "type": "stream",
+          "perm": "0660",
+          "user": "mdnsr",
+          "group": "inet"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "media": {
+      "files": [
+        "system/etc/init/mediaserver.rc"
+      ],
+      "binary": "/system/bin/mediaserver",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "media",
+      "group": [
+        "audio",
+        "camera",
+        "inet",
+        "net_bt",
+        "net_bt_admin",
+        "net_bw_acct",
+        "drmrpc",
+        "mediadrm",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mediacodec": {
+      "files": [
+        "vendor/etc/init/android.hardware.media.omx@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.media.omx@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "mediacodec",
+      "group": [
+        "camera",
+        "drmrpc",
+        "mediadrm",
+        "media_rw",
+        "sdcard_rw",
+        "media",
+        "system",
+        "audio",
+        "inet",
+        "net_bt",
+        "net_bt_admin",
+        "net_bw_acct",
+        "sdcard_r"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mediaextractor": {
+      "files": [
+        "system/etc/init/mediaextractor.rc"
+      ],
+      "binary": "/system/bin/mediaextractor",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "mediaex",
+      "group": [
+        "drmrpc",
+        "mediadrm"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mediametrics": {
+      "files": [
+        "system/etc/init/mediametrics.rc"
+      ],
+      "binary": "/system/bin/mediametrics",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "media",
+      "group": [
+        "media"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "merged_hal_service": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "meta_tst": {
+      "files": [
+        "vendor/etc/init/hw/init.mt6877.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/vendor/bin/meta_tst",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "radio",
+        "gps",
+        "system",
+        "wifi",
+        "audio",
+        "bluetooth",
+        "media"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.boot_completed=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "miniupnpd": {
+      "files": [
+        "vendor/etc/init/miniupnpd.android.rc"
+      ],
+      "binary": "/vendor/bin/hw/miniupnpd",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "upnp",
+        "net_raw",
+        "net_admin",
+        "system",
+        "sdcard_rw",
+        "everybody"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.ktp.upnp.enabled=n",
+          "action": "stop"
+        },
+        {
+          "event": "property:vendor.ktp.upnp.enabled=y",
+          "action": "start"
+        }
+      ]
+    },
+    "mms-1-5": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.mms@1.5-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.mms@1.5-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mnld": {
+      "files": [
+        "vendor/etc/init/hw/init.connectivity.rc",
+        "vendor/etc/init/hw/meta_init.connectivity.rc"
+      ],
+      "binary": "/vendor/bin/mnld",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "gps",
+      "group": [
+        "gps",
+        "inet",
+        "misc",
+        "sdcard_rw",
+        "sdcard_r",
+        "media_rw",
+        "system",
+        "radio",
+        "wakelock"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "mnld",
+          "type": "stream",
+          "perm": "660",
+          "user": "gps",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mobile_log_d": {
+      "files": [
+        "system/etc/init/mobile_log_d.rc"
+      ],
+      "binary": "/system/bin/mobile_log_d",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mobile_log_d_contorl": {
+      "files": [
+        "system/etc/init/mobile_log_d.rc"
+      ],
+      "binary": "/system/bin/mobile_log_d",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.MB.control=copy",
+          "action": "start"
+        }
+      ]
+    },
+    "mobile_log_d_sublog_config": {
+      "files": [
+        "system/etc/init/mobile_log_d.rc"
+      ],
+      "binary": "/system/bin/mobile_log_d",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.MB.sublog_config=*",
+          "action": "start"
+        }
+      ]
+    },
+    "modemdbfilter_client": {
+      "files": [
+        "system/etc/init/modemdbfilter_client.rc"
+      ],
+      "binary": "/system/bin/modemdbfilter_client",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "shell",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mount_all_storages": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.crypto.fake_encrypt=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "msensord": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.project.rc"
+      ],
+      "binary": "/system/bin/msensord",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_min_framework",
+          "action": "start"
+        }
+      ]
+    },
+    "mtk.plpath.utils.link": {
+      "files": [
+        "system/etc/init/mtk-plpath-utils.rc"
+      ],
+      "binary": "/system/bin/mtk_plpath_utils",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "mtk_hal_vpu": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.vpu@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.vpu@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "camera"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mtk_secure_element_hal_service": {
+      "files": [
+        "vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "secure_element",
+      "group": [
+        "secure_element"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mtkcodecservice-1-1": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.mtkcodecservice@1.1-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.mtkcodecservice@1.1-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "audio",
+        "media",
+        "sdcard_r"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "mtpd": {
+      "files": [
+        "system/etc/init/mtpd.rc"
+      ],
+      "binary": "/system/bin/mtpd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "vpn",
+      "group": [
+        "vpn",
+        "inet"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "mtpd",
+          "type": "stream",
+          "perm": "600",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "netd": {
+      "files": [
+        "system/etc/init/netd.rc"
+      ],
+      "binary": "/system/bin/netd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "dnsproxyd",
+          "type": "stream",
+          "perm": "0660",
+          "user": "root",
+          "group": "inet"
+        },
+        {
+          "name": "mdns",
+          "type": "stream",
+          "perm": "0660",
+          "user": "root",
+          "group": "system"
+        },
+        {
+          "name": "fwmarkd",
+          "type": "stream",
+          "perm": "0660",
+          "user": "root",
+          "group": "inet"
+        }
+      ],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "zygote"
+        },
+        {
+          "action": "restart",
+          "target": "zygote_secondary"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "zygote-start && property:ro.crypto.state=encrypted && property:ro.crypto.type=file",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unencrypted",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unsupported",
+          "action": "start"
+        }
+      ]
+    },
+    "netdagent": {
+      "files": [
+        "vendor/etc/init/netdagent.rc"
+      ],
+      "binary": "/vendor/bin/netdagent",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "system",
+      "group": [
+        "net_admin",
+        "net_raw",
+        "system",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "netdiag": {
+      "files": [
+        "system/etc/init/netdiag.rc"
+      ],
+      "binary": "/system/bin/netdiag",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "shell",
+      "group": [
+        "log",
+        "system",
+        "radio",
+        "sdcard_rw",
+        "inet",
+        "sdcard_r",
+        "media_rw",
+        "net_raw",
+        "net_admin",
+        "net_bw_stats",
+        "readproc",
+        "net_bt",
+        "input"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "netdiag",
+          "type": "stream",
+          "perm": "660",
+          "user": "shell",
+          "group": "log"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.em.dy.debug=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "neuralnetworks_hal_service_mtk_neuron": {
+      "files": [
+        "vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:ro.vendor.mtk_nn_support=1",
+          "action": "start"
+        }
+      ]
+    },
+    "nvram-hidl-1-1": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "root",
+      "group": [
+        "system",
+        "bluetooth",
+        "media",
+        "audio",
+        "radio"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "nvram_daemon": {
+      "files": [
+        "vendor/etc/init/nvram_daemon.rc"
+      ],
+      "binary": "/vendor/bin/nvram_daemon",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "root",
+      "group": [
+        "system",
+        "radio",
+        "wifi",
+        "audio",
+        "bluetooth",
+        "media"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "osi": {
+      "files": [
+        "vendor/etc/init/hw/init.mt6877.rc"
+      ],
+      "binary": "/system/bin/osi",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "permission_check": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.modem.rc"
+      ],
+      "binary": "/vendor/bin/permission_check",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "system",
+        "radio"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_min_framework",
+          "action": "start"
+        }
+      ]
+    },
+    "power-hal-1-0": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "readproc",
+        "wifi",
+        "media",
+        "media_rw",
+        "camera",
+        "audio"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "pq-2-2": {
+      "files": [
+        "vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "graphics"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "racoon": {
+      "files": [
+        "system/etc/init/racoon.rc"
+      ],
+      "binary": "/system/bin/racoon",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "vpn",
+      "group": [
+        "vpn",
+        "inet"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "racoon",
+          "type": "stream",
+          "perm": "600",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "rss_hwm_reset": {
+      "files": [
+        "system/etc/init/rss_hwm_reset.rc"
+      ],
+      "binary": "/system/bin/rss_hwm_reset",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "nobody",
+      "group": [
+        "nobody",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:sys.rss_hwm_reset.on=1",
+          "action": "start"
+        }
+      ]
+    },
+    "servicemanager": {
+      "files": [
+        "system/etc/init/servicemanager.rc"
+      ],
+      "binary": "/system/bin/servicemanager",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation",
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "readproc"
+      ],
+      "critical": true,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "healthd"
+        },
+        {
+          "action": "restart",
+          "target": "zygote"
+        },
+        {
+          "action": "restart",
+          "target": "audioserver"
+        },
+        {
+          "action": "restart",
+          "target": "media"
+        },
+        {
+          "action": "restart",
+          "target": "surfaceflinger"
+        },
+        {
+          "action": "restart",
+          "target": "inputflinger"
+        },
+        {
+          "action": "restart",
+          "target": "drm"
+        },
+        {
+          "action": "restart",
+          "target": "cameraserver"
+        },
+        {
+          "action": "restart",
+          "target": "keystore"
+        },
+        {
+          "action": "restart",
+          "target": "gatekeeperd"
+        },
+        {
+          "action": "restart",
+          "target": "thermalservice"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        }
+      ]
+    },
+    "setup-bcb": {
+      "files": [
+        "system/etc/init/uncrypt.rc"
+      ],
+      "binary": "/system/bin/uncrypt",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "uncrypt",
+          "type": "stream",
+          "perm": "600",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "smartcharging": {
+      "files": [
+        "vendor/etc/init/smartcharging_init.rc"
+      ],
+      "binary": "/vendor/bin/smartcharging",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "spm_script": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.project.rc",
+        "vendor/etc/init/hw/meta_init.project.rc"
+      ],
+      "binary": "/vendor/bin/spm_loader",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "charger",
+          "action": "start"
+        }
+      ]
+    },
+    "statsd": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "zygote-start && property:ro.crypto.state=encrypted && property:ro.crypto.type=file",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unencrypted",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unsupported",
+          "action": "start"
+        }
+      ]
+    },
+    "storaged": {
+      "files": [
+        "system/etc/init/storaged.rc"
+      ],
+      "binary": "/system/bin/storaged",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "package_info"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "stp_dump": {
+      "files": [
+        "vendor/etc/init/init_connectivity.rc"
+      ],
+      "binary": "/vendor/bin/stp_dump3",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "sdcard_rw",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=2",
+          "action": "start"
+        }
+      ]
+    },
+    "surfaceflinger": {
+      "files": [
+        "system/etc/init/surfaceflinger.rc"
+      ],
+      "binary": "/system/bin/surfaceflinger",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation",
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "graphics",
+        "drmrpc",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "pdx/system/vr/display/client",
+          "type": "stream",
+          "perm": "0666",
+          "user": "system",
+          "group": "graphics"
+        },
+        {
+          "name": "pdx/system/vr/display/manager",
+          "type": "stream",
+          "perm": "0666",
+          "user": "system",
+          "group": "graphics"
+        },
+        {
+          "name": "pdx/system/vr/display/vsync",
+          "type": "stream",
+          "perm": "0666",
+          "user": "system",
+          "group": "graphics"
+        }
+      ],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "zygote"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "encrypt",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_encryption",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "stop"
+        }
+      ]
+    },
+    "system_suspend": {
+      "files": [
+        "system/etc/init/android.system.suspend@1.0-service.rc"
+      ],
+      "binary": "/system/bin/hw/android.system.suspend@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "early_hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "wakelock"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "terservice": {
+      "files": [
+        "system/etc/init/terserver.rc"
+      ],
+      "binary": "/system/bin/terservice",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "cache",
+        "inet",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "thermal": {
+      "files": [
+        "vendor/etc/init/init.thermal.rc"
+      ],
+      "binary": "/vendor/bin/thermal",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "thermal_manager": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/init.thermal_manager.rc"
+      ],
+      "binary": "/vendor/bin/thermal_manager",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "thermald": {
+      "files": [
+        "system/etc/init/init.thermald.rc"
+      ],
+      "binary": "/system/bin/thermald",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "net_admin"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "thermalloadalgod": {
+      "files": [
+        "vendor/etc/init/init.thermalloadalgod.rc"
+      ],
+      "binary": "/vendor/bin/thermalloadalgod",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "tombstoned": {
+      "files": [
+        "system/etc/init/tombstoned.rc"
+      ],
+      "binary": "/system/bin/tombstoned",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "tombstoned",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "tombstoned_crash",
+          "type": "seqpacket",
+          "perm": "0666",
+          "user": "system",
+          "group": "system"
+        },
+        {
+          "name": "tombstoned_intercept",
+          "type": "seqpacket",
+          "perm": "0666",
+          "user": "system",
+          "group": "system"
+        },
+        {
+          "name": "tombstoned_java_trace",
+          "type": "seqpacket",
+          "perm": "0666",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "post-fs-data",
+          "action": "start"
+        }
+      ]
+    },
+    "trace_buf_off": {
+      "files": [
+        "system/etc/init/mobile_log_d.rc"
+      ],
+      "binary": "/system/bin/mobile_log_d",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.MB.ftrace.log=off",
+          "action": "start"
+        }
+      ]
+    },
+    "traced": {
+      "files": [
+        "system/etc/init/perfetto.rc"
+      ],
+      "binary": "/system/bin/traced",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "nobody",
+      "group": [
+        "nobody"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "traced_consumer",
+          "type": "stream",
+          "perm": "0666",
+          "user": "root",
+          "group": "root"
+        },
+        {
+          "name": "traced_producer",
+          "type": "stream",
+          "perm": "0666",
+          "user": "root",
+          "group": "root"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.traced.enable=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.traced.enable=1",
+          "action": "start"
+        }
+      ]
+    },
+    "traced_perf": {
+      "files": [
+        "system/etc/init/traced_perf.rc"
+      ],
+      "binary": "/system/bin/traced_perf",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "nobody",
+      "group": [
+        "nobody",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "traced_perf",
+          "type": "stream",
+          "perm": "0666",
+          "user": "root",
+          "group": "root"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.traced_perf.enable=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.traced_perf.enable=<REDACTED>",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.traced_perf.enable=<REDACTED>",
+          "action": "stop"
+        }
+      ]
+    },
+    "traced_probes": {
+      "files": [
+        "system/etc/init/perfetto.rc"
+      ],
+      "binary": "/system/bin/traced_probes",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "nobody",
+      "group": [
+        "nobody",
+        "readproc",
+        "log"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "exec",
+          "target": "/system/bin/traced_probes"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "property:debug.atrace.user_initiated=1",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.traced.enable=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.traced.enable=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.traced.enable=<REDACTED>",
+          "action": "start"
+        }
+      ]
+    },
+    "ueventd": {
+      "files": [
+        "system/etc/init/hw/init.rc",
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.rc"
+      ],
+      "binary": "/system/bin/ueventd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": null,
+      "group": [],
+      "critical": true,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "early-init",
+          "action": "start"
+        }
+      ]
+    },
+    "uncrypt": {
+      "files": [
+        "system/etc/init/uncrypt.rc"
+      ],
+      "binary": "/system/bin/uncrypt",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "uncrypt",
+          "type": "stream",
+          "perm": "600",
+          "user": "system",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "update_engine": {
+      "files": [
+        "system/etc/init/update_engine.rc"
+      ],
+      "binary": "/system/bin/update_engine",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "system",
+        "wakelock",
+        "inet",
+        "cache",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "update_verifier": {
+      "files": [
+        "system/etc/init/update_verifier.rc"
+      ],
+      "binary": "/system/bin/update_verifier",
+      "has_dynamic_arg_exec": true,
+      "class": [],
+      "user": "root",
+      "group": [
+        "cache",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "update_verifier_nonencrypted": {
+      "files": [
+        "system/etc/init/update_verifier.rc"
+      ],
+      "binary": "/system/bin/update_verifier",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "cache",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "upnpd": {
+      "files": [
+        "vendor/etc/init/vendor.kingtop.hardware.upnp@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/vendor.kingtop.hardware.upnp@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "upnp",
+      "group": [
+        "upnp"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "usbd": {
+      "files": [
+        "system/etc/init/usbd.rc"
+      ],
+      "binary": "/system/bin/usbd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "usb",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.audio-hal": {
+      "files": [
+        "vendor/etc/init/android.hardware.audio.service.mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.audio.service.mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "audioserver",
+      "group": [
+        "audio",
+        "camera",
+        "drmrpc",
+        "inet",
+        "media",
+        "mediadrm",
+        "net_bt",
+        "net_bt_admin",
+        "net_bw_acct",
+        "wakelock",
+        "system",
+        "sdcard_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.audioserver=running",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "stop"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "vendor.audio-hal-2-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.audioserver=running",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "stop"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "vendor.audio-hal-4-0-msd": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.audioserver=running",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "start"
+        },
+        {
+          "event": "property:init.svc.audioserver=stopped",
+          "action": "stop"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "start"
+        },
+        {
+          "event": "property:sys.audio.restart.hal=1",
+          "action": "stop"
+        }
+      ]
+    },
+    "vendor.bip_ap": {
+      "files": [
+        "vendor/etc/init/init.bip_ap.rc"
+      ],
+      "binary": "/vendor/bin/bip_ap",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "root",
+      "group": [
+        "system",
+        "log",
+        "inet",
+        "radio",
+        "net_admin",
+        "root"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "vendor.bip_ap",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.ril.md_status_from_ccci=exception",
+          "action": "stop"
+        },
+        {
+          "event": "property:vendor.ril.md_status_from_ccci=flightmode",
+          "action": "stop"
+        },
+        {
+          "event": "property:vendor.ril.md_status_from_ccci=ready",
+          "action": "start"
+        },
+        {
+          "event": "property:vendor.ril.md_status_from_ccci=reset",
+          "action": "stop"
+        },
+        {
+          "event": "property:vendor.ril.md_status_from_ccci=stop",
+          "action": "stop"
+        }
+      ]
+    },
+    "vendor.boot-hal-1-1": {
+      "files": [
+        "vendor/etc/init/android.hardware.boot@1.1-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.boot@1.1-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "early_hal"
+      ],
+      "user": "root",
+      "group": [
+        "root"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.cas-hal-1-2": {
+      "files": [
+        "vendor/etc/init/android.hardware.cas@1.2-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.cas@1.2-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "media",
+      "group": [
+        "mediadrm",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.ccci3_fsd": {
+      "files": [
+        "vendor/etc/init/init.cccifsd.rc"
+      ],
+      "binary": "/vendor/bin/ccci_fsd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.ccci_fsd": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.rc",
+        "vendor/etc/init/hw/meta_init.modem.rc",
+        "vendor/etc/init/init.cccifsd.rc"
+      ],
+      "binary": "/vendor/bin/ccci_fsd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.ccci_rpcd": {
+      "files": [
+        "vendor/etc/init/init.cccirpcd.rc"
+      ],
+      "binary": "/vendor/bin/ccci_rpcd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.drm-clearkey-hal-1-3": {
+      "files": [
+        "vendor/etc/init/android.hardware.drm@1.3-service.clearkey.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.drm@1.3-service.clearkey",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "media",
+      "group": [
+        "media",
+        "mediadrm"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.drm-widevine-hal-1-3": {
+      "files": [
+        "vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "media",
+      "group": [
+        "media",
+        "mediadrm",
+        "drmrpc",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.gatekeeper-1-0": {
+      "files": [
+        "vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.gatekeeper@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.gralloc-4-0": {
+      "files": [
+        "vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation",
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "graphics",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "surfaceflinger"
+        }
+      ],
+      "triggered_by": []
+    },
+    "vendor.gsm0710muxd": {
+      "files": [
+        "vendor/etc/init/gsm0710muxd.rc"
+      ],
+      "binary": "/vendor/bin/gsm0710muxd",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "cache",
+        "inet",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.hwcomposer-2-1": {
+      "files": [
+        "vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.graphics.composer@2.1-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "animation",
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "graphics",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "surfaceflinger"
+        }
+      ],
+      "triggered_by": []
+    },
+    "vendor.keymaster-3-0": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.keymaster-3-0-trustonic": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.keymaster-4-0": {
+      "files": [
+        "vendor/etc/init/android.hardware.keymaster@4.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.keymaster@4.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "early_hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.keymaster-4-0-beanpod": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.keymaster-4-0-trustonic": {
+      "files": [],
+      "binary": "",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "late-fs",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.light-default": {
+      "files": [
+        "vendor/etc/init/lights-mtk-default.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.lights-service.mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "charger",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.memtrack-hal-1-0": {
+      "files": [
+        "vendor/etc/init/android.hardware.memtrack@1.0-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.memtrack@1.0-service",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.move_data_sh": {
+      "files": [
+        "vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc"
+      ],
+      "binary": "/system/bin/move_widevine_data.sh",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "late_start"
+      ],
+      "user": "media",
+      "group": [
+        "media",
+        "mediadrm",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:init.svc.mediadrm=running",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.muxreport-daemon": {
+      "files": [
+        "vendor/etc/init/muxreport.rc"
+      ],
+      "binary": "/vendor/bin/muxreport",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "cache",
+        "inet",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.ril.muxreport=1",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.ril-daemon-mtk": {
+      "files": [
+        "vendor/etc/init/mtkrild.rc"
+      ],
+      "binary": "/vendor/bin/hw/mtkfusionrild",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "radio",
+      "group": [
+        "radio",
+        "net_admin",
+        "net_raw",
+        "cache",
+        "inet",
+        "misc",
+        "audio",
+        "log",
+        "readproc",
+        "wakelock",
+        "sdcard_r",
+        "sdcard_rw",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "sap_uim_socket1",
+          "type": "stream",
+          "perm": "660",
+          "user": "bluetooth",
+          "group": "bluetooth"
+        },
+        {
+          "name": "rild-oem",
+          "type": "stream",
+          "perm": "660",
+          "user": "radio",
+          "group": "system"
+        },
+        {
+          "name": "volte_imsvt1",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "radio"
+        },
+        {
+          "name": "rild-atci",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "radio"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.ril.mtk=1",
+          "action": "start"
+        },
+        {
+          "event": "property:vold.decrypt=trigger_restart_framework",
+          "action": "start"
+        }
+      ]
+    },
+    "vendor.sensors-hal-2-0-multihal": {
+      "files": [
+        "vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "wakelock",
+        "context_hub"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.thermal-hal-2-0.mtk": {
+      "files": [
+        "vendor/etc/init/android.hardware.thermal@2.0-service.mtk.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.thermal@2.0-service.mtk",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.usb-hal-1-1": {
+      "files": [
+        "vendor/etc/init/android.hardware.usb@1.1-service-mediatek.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.usb@1.1-service-mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "system",
+        "shell",
+        "mtp"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.vibrator-default": {
+      "files": [
+        "vendor/etc/init/vibrator-mtk-default.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.vibrator-service.mediatek",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor.wifi_hal_legacy": {
+      "files": [
+        "vendor/etc/init/android.hardware.wifi@1.0-service-lazy.rc"
+      ],
+      "binary": "/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "wifi",
+      "group": [
+        "wifi",
+        "gps"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vendor_flash_recovery": {
+      "files": [
+        "vendor/etc/init/vendor_flash_recovery.rc"
+      ],
+      "binary": "/vendor/bin/install-recovery.sh",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vndservicemanager": {
+      "files": [
+        "vendor/etc/init/vndservicemanager.rc"
+      ],
+      "binary": "/vendor/bin/vndservicemanager",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "readproc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "init",
+          "action": "start"
+        }
+      ]
+    },
+    "vold": {
+      "files": [
+        "system/etc/init/vold.rc"
+      ],
+      "binary": "/system/bin/vold",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": null,
+      "group": [
+        "root",
+        "reserved_disk"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "early-fs",
+          "action": "start"
+        },
+        {
+          "event": "userspace-reboot-fs-remount",
+          "action": "start"
+        }
+      ]
+    },
+    "vpud": {
+      "files": [
+        "vendor/etc/init/vpud.rc"
+      ],
+      "binary": "/vendor/bin/vpud",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "media",
+      "group": [
+        "system",
+        "media",
+        "drmrpc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vtservice": {
+      "files": [
+        "system/etc/init/init.vtservice.rc"
+      ],
+      "binary": "/system/bin/vtservice",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "camera",
+        "graphics",
+        "inet",
+        "net_admin",
+        "net_raw",
+        "media",
+        "sdcard_rw",
+        "radio",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "vtservice_hidl": {
+      "files": [
+        "vendor/etc/init/init.vtservice_hidl.rc"
+      ],
+      "binary": "/vendor/bin/hw/vtservice_hidl",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "hal"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "camera",
+        "graphics",
+        "inet",
+        "net_admin",
+        "net_raw",
+        "media",
+        "sdcard_rw",
+        "radio",
+        "sdcard_r",
+        "media_rw"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "volte_vt",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "wait_for_keymaster": {
+      "files": [
+        "system/etc/init/wait_for_keymaster.rc"
+      ],
+      "binary": "/system/bin/wait_for_keymaster",
+      "has_dynamic_arg_exec": false,
+      "class": [],
+      "user": "root",
+      "group": [
+        "root",
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "wifi_dump": {
+      "files": [
+        "vendor/etc/init/init_connectivity.rc"
+      ],
+      "binary": "/vendor/bin/wifi_dump",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "core"
+      ],
+      "user": "system",
+      "group": [
+        "system",
+        "sdcard_rw",
+        "misc"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": true,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=0",
+          "action": "stop"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=1",
+          "action": "start"
+        },
+        {
+          "event": "property:persist.vendor.connsys.coredump.mode=2",
+          "action": "start"
+        }
+      ]
+    },
+    "wificond": {
+      "files": [
+        "system/etc/init/wificond.rc"
+      ],
+      "binary": "/system/bin/wificond",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "wifi",
+      "group": [
+        "wifi",
+        "net_raw",
+        "net_admin"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "wlan_assistant": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.connectivity.rc",
+        "vendor/etc/init/wlan_assistant.rc"
+      ],
+      "binary": "/vendor/bin/wlan_assistant",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "wifi",
+      "group": [
+        "system",
+        "gps",
+        "inet"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": [
+        {
+          "event": "property:vendor.connsys.driver.ready=yes",
+          "action": "start"
+        }
+      ]
+    },
+    "wmt_launcher": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.connectivity.rc",
+        "vendor/etc/init/hw/meta_init.connectivity.rc",
+        "vendor/etc/init/init_connectivity.rc"
+      ],
+      "binary": "/vendor/bin/wmt_launcher",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "early_hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "wmt_loader": {
+      "files": [
+        "vendor/etc/init/hw/factory_init.connectivity.rc",
+        "vendor/etc/init/hw/meta_init.connectivity.rc",
+        "vendor/etc/init/init_connectivity.rc"
+      ],
+      "binary": "/vendor/bin/wmt_loader",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "early_hal"
+      ],
+      "user": "system",
+      "group": [
+        "system"
+      ],
+      "critical": false,
+      "oneshot": true,
+      "disabled": false,
+      "override": false,
+      "sockets": [],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "wpa_supplicant": {
+      "files": [
+        "vendor/etc/init/android.hardware.wifi.supplicant-service.rc"
+      ],
+      "binary": "/vendor/bin/hw/wpa_supplicant",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": null,
+      "group": [],
+      "critical": false,
+      "oneshot": true,
+      "disabled": true,
+      "override": false,
+      "sockets": [
+        {
+          "name": "wpa_wlan0",
+          "type": "dgram",
+          "perm": "660",
+          "user": "wifi",
+          "group": "wifi"
+        }
+      ],
+      "onrestart_actions": [],
+      "triggered_by": []
+    },
+    "zygote": {
+      "files": [
+        "system/etc/init/hw/init.zygote32.rc",
+        "system/etc/init/hw/init.zygote64_32.rc"
+      ],
+      "binary": "/system/bin/app_process64",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "readproc",
+        "reserved_disk"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "zygote",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        },
+        {
+          "name": "usap_pool_primary",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [
+        {
+          "action": "exec",
+          "target": "/system/bin/vdc"
+        },
+        {
+          "action": "write",
+          "target": "/sys/power/state"
+        },
+        {
+          "action": "restart",
+          "target": "audioserver"
+        },
+        {
+          "action": "restart",
+          "target": "cameraserver"
+        },
+        {
+          "action": "restart",
+          "target": "media"
+        },
+        {
+          "action": "restart",
+          "target": "netd"
+        },
+        {
+          "action": "restart",
+          "target": "wificond"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "zygote-start && property:ro.crypto.state=encrypted && property:ro.crypto.type=file",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unencrypted",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unsupported",
+          "action": "start"
+        }
+      ]
+    },
+    "zygote_secondary": {
+      "files": [
+        "system/etc/init/hw/init.zygote64_32.rc"
+      ],
+      "binary": "/system/bin/app_process32",
+      "has_dynamic_arg_exec": false,
+      "class": [
+        "main"
+      ],
+      "user": "root",
+      "group": [
+        "root",
+        "readproc",
+        "reserved_disk"
+      ],
+      "critical": false,
+      "oneshot": false,
+      "disabled": false,
+      "override": false,
+      "sockets": [
+        {
+          "name": "zygote_secondary",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        },
+        {
+          "name": "usap_pool_secondary",
+          "type": "stream",
+          "perm": "660",
+          "user": "root",
+          "group": "system"
+        }
+      ],
+      "onrestart_actions": [
+        {
+          "action": "restart",
+          "target": "zygote"
+        }
+      ],
+      "triggered_by": [
+        {
+          "event": "zygote-start && property:ro.crypto.state=encrypted && property:ro.crypto.type=file",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unencrypted",
+          "action": "start"
+        },
+        {
+          "event": "zygote-start && property:ro.crypto.state=unsupported",
+          "action": "start"
+        }
+      ]
+    }
+  }
+}

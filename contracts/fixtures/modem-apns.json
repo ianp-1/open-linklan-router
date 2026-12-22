@@ -1,0 +1,7 @@
+{
+  "active_sub_id": 5,
+  "apns": [
+    {"id":1,"name":"TestCarrier Internet","apn":"internet","numeric":"00101","mcc":"001","mnc":"01","protocol":"IPV4V6","roaming_protocol":"IPV4V6","type":"default,supl","mtu":1420,"carrier_enabled":true,"active":true,"ipv6_dotted_raw":null},
+    {"id":2,"name":"TestCarrier IMS","apn":"ims","numeric":"00101","mcc":"001","mnc":"01","protocol":"IPV4V6","roaming_protocol":"IPV4V6","type":"ims","mtu":1500,"carrier_enabled":true,"active":false,"ipv6_dotted_raw":"32.1.13.184.0.0.0.0.0.0.0.0.0.0.0.1"}
+  ]
+}

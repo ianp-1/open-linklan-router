@@ -1,0 +1,46 @@
+{
+  "name": "@open-linklan/web",
+  "private": true,
+  "version": "1.4.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b --noEmit",
+    "lint": "biome check src tests",
+    "test": "bun test",
+    "build": "tsc -b && vite build",
+    "gen:api": "node scripts/gen-api-types.mjs",
+    "preview": "vite preview",
+    "verify:doctor": "node ../../.agents/skills/verify/scripts/verify-web-e2e.mjs doctor",
+    "verify:ui": "node ../../.agents/skills/verify/scripts/verify-web-e2e.mjs --smoke",
+    "verify:ui:fast": "node ../../.agents/skills/verify/scripts/verify-web-e2e.mjs --smoke --no-build",
+    "verify:e2e": "node ../../.agents/skills/verify/scripts/verify-web-e2e.mjs",
+    "verify:hil": "node ../../scripts/hil-tailscale.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.8",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.0.0",
+    "radix-ui": "^1.4.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.2.0",
+    "tw-animate-css": "^1.2.5",
+    "uqr": "^0.1.3",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^6.0.0",
+    "playwright-core": "^1.66.0",
+    "tailwindcss": "^4.1.4",
+    "terser": "^5.51.4",
+    "typescript": "^7.0.0",
+    "vite": "^8.0.0"
+  }
+}

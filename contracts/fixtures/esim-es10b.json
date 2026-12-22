@@ -1,0 +1,22 @@
+{
+  "challenge": {"slot": 1, "euicc_challenge": "AQIDBAUGBwgJCgsMDQ4PEA==", "euicc_info1": "vyAjggIBAKkMCgoAAAAAAAAAAAAAAACqDAoKAAAAAAAAAAAAAAAA"},
+  "authenticate_server": {
+    "request": {
+      "server_signed1": "MA8CAQICAQIGA3RzdA==",
+      "server_signature1": "MEUCIQDxTestSig1==",
+      "euicc_ci_pk_id_to_be_used": "A0112233445566778899AABBCCDDEEFF00112233",
+      "server_certificate": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A",
+      "matching_id": "TEST-MATCHING-001"
+    },
+    "response": {"authenticate_server_response": "vzgwgYIwggF+oAMCAQICAQEwDQYJKoZIhvcNAQELBQAw"}
+  },
+  "prepare_download": {
+    "request": {"smdp_signed2": "MBICAQICAQEGCHRicHRlc3Qy", "smdp_signature2": "MEQCIE9TestSig2==", "smdp_certificate": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A", "hash_cc": null},
+    "response": {"prepare_download_response": "vyEwHwIBAYIgdGVzdC1wcmVwYXJlLWRvd25sb2FkLXJlc3A="}
+  },
+  "load_bpp": {
+    "request": {"bound_profile_package": "vyYQgQEBggIBAIgEdGVzdC1ib3VuZC1wcm9maWxlLXBhY2thZ2U="},
+    "response": {"profile_installation_result": "vycwJQIBAIAAgAhUZXN0SW5zdGFsbA==", "iccid_masked": "8901...1234", "refresh_required": true}
+  },
+  "cancel": {"request": {"transaction_id": "0102030405060708", "reason": "end_user_rejection"}, "response": {"cancel_session_response": "v0EwDgIBAYIKdGVzdC1jYW5jZWw=", "channel_closed": true}}
+}

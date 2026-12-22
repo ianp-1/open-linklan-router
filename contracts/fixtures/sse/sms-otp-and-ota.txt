@@ -1,0 +1,30 @@
+id: 20
+event: SmsReceived
+data: {"type":"SmsReceived","data":{"timestamp":"2026-12-17T09:43:05.310Z","otp_code":"482910","unread_count":1,"message":{"id":"sms_101","thread_id":"thr_001","address":"+15550148820","body":"Your open-linklan travel verification code is 482910. Expires in 10 min.","direction":"inbound","slot":1,"subscription_id":5,"timestamp":"2026-12-17T09:43:05.310Z","unread":true,"is_flash":false,"otp_code":"482910","delivery_status":"received","segments":1,"encoding":"gsm7"}}}
+
+: ping
+
+id: 21
+event: OtaState
+data: {"type":"OtaState","data":{"timestamp":"2026-12-17T09:43:10.005Z","active_slot":"a","trial_slot":"b","channel":"stable","trial_active":true,"trial_attempts":1,"trial_seconds_remaining":55,"trial_status":"running","pending_version":"1.0.1","last_rollback_reason":null,"progress":{"phase":"verifying_boot","percent":95,"bytes_downloaded":5120000,"total_bytes":5120000,"target_version":"1.0.1","detail":"Verifying update (55s remaining)"}}}
+
+id: 22
+event: OtaState
+data: {"type":"OtaState","data":{"timestamp":"2026-12-17T09:44:10.012Z","active_slot":"b","trial_slot":null,"channel":"stable","trial_active":false,"trial_attempts":0,"trial_seconds_remaining":0,"trial_status":"verified","pending_version":null,"last_rollback_reason":null,"progress":null}}
+
+id: 23
+event: LcdSettings
+data: {"type":"LcdSettings","data":{"timestamp":"2026-12-17T09:44:15.250Z","otp_overlay_enabled":true,"stealth":false,"brightness":102,"screen_timeout_s":60}}
+
+id: 24
+event: WanState
+data: {"type":"WanState","data":{"timestamp":"2026-12-17T09:44:20.125Z","active_wan":"wifi","active_iface":"wlan0","mode":"auto_failover","failover_active":true,"ethernet_role":"wan","captive_state":"clear","assist_remaining_s":0,"wifi_radio_enabled":true,"wifi_wan_ssid":"OpenLinklan_Hotel","wifi_concurrency":"dbdc","quiet_ap":false}}
+
+id: 25
+event: ControlsEvent
+data: {"type":"ControlsEvent","data":{"timestamp":"2026-12-17T09:44:25.100Z","kind":"lcd_command","command":"confirm","trigger":"chord_short","action":"confirm","feedback":"OK","preset":"two_button_nav","intercept_power_button":true}}
+
+id: 26
+event: RouterAlert
+data: {"type":"RouterAlert","data":{"timestamp":"2026-12-17T09:44:25.500Z","alert":{"id":"al_wan_failover_1","kind":"wan_failover","severity":"warn","title":"WAN Failover","message":"Active uplink switched from Wi-Fi WAN to 5G cellular.","timestamp":"2026-12-17T09:44:25.500Z","dispatched_sinks":["web_push"],"queued_retries":0}}}
+

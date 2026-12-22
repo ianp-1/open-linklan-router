@@ -1,0 +1,35 @@
+{
+  "configured_profile": "auto",
+  "effective_profile": "performance",
+  "stage": "normal",
+  "charging_paused": false,
+  "nr_scg_shed": false,
+  "lcd_dimmed": false,
+  "cpu_caps": {
+    "little_max_khz": null,
+    "big_max_khz": null
+  },
+  "cooldown_dwell_elapsed_s": 0,
+  "cooldown_dwell_required_s": 120,
+  "trigger_reason": null,
+  "clmutt": {
+    "tx_backoff_lte_db": 0,
+    "tx_backoff_nr_db": 0,
+    "ca_throttled": false,
+    "scg_off": false,
+    "cooler_level_lte": 0,
+    "cooler_level_nr": 0,
+    "pa_throttled": false
+  },
+  "ppm_thermal_cur_power_mw": 3450,
+  "little_cluster": {
+    "cur_khz": 1200000,
+    "scaling_max_khz": 2000000,
+    "cpuinfo_max_khz": 2000000
+  },
+  "big_cluster": {
+    "cur_khz": 1800000,
+    "scaling_max_khz": 2400000,
+    "cpuinfo_max_khz": 2400000
+  }
+}

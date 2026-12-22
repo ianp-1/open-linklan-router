@@ -1,0 +1,1 @@
+{"command": "AT+E5GOPT?", "response": "+E5GOPT: 7\r\nOK", "ok": true, "cme_error": null, "blocked_by_denylist": false, "duration_ms": 14}

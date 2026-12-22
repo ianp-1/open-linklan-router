@@ -1,0 +1,98 @@
+{
+  "power_supply_battery": {
+    "entries": {
+      "capacity": {"sample": "100"},
+      "capacity_level": {"sample": "Full"},
+      "charge_counter": {"sample": "2946000"},
+      "charge_full": {"sample": "2946000"},
+      "charge_full_design": {"sample": "294000"},
+      "current_avg": {"sample": "-21900"},
+      "current_now": {"sample": "-2400"},
+      "cycle_count": {"sample": "7"},
+      "health": {"sample": "Good"},
+      "present": {"sample": "1"},
+      "status": {"sample": "Charging"},
+      "technology": {"sample": "Li-ion"},
+      "temp": {"sample": "322"},
+      "time_to_full_now": {"sample": "0"},
+      "type": {"sample": "Battery"},
+      "voltage_now": {"sample": "4371000"},
+      "uevent": {"sample": "POWER_SUPPLY_NAME=battery\nPOWER_SUPPLY_STATUS=Charging\nPOWER_SUPPLY_HEALTH=Good\nPOWER_SUPPLY_PRESENT=1\nPOWER_SUPPLY_TECHNOLOGY=Li-ion\nPOWER_SUPPLY_CYCLE_COUNT=7\nPOWER_SUPPLY_CAPACITY=100\nPOWER_SUPPLY_CURRENT_NOW=-600\nPOWER_SUPPLY_CURRENT_AVG=-21900\nPOWER_SUPPLY_VOLTAGE_NOW=4371000\nPOWER_SUPPLY_CHARGE_FULL=2946000\nPOWER_SUPPLY_CHARGE_COUNTER=2946000\nPOWER_SUPPLY_TEMP=322\nPOWER_SUPPLY_CAPACITY_LEVEL=Full\nPOWER_SUPPLY_TIME_TO_FULL_NOW=0\nPOWER_SUPPLY_CHARGE_FULL_DESIGN=294000"}
+    }
+  },
+  "platform_charger": {
+    "entries": {
+      "ADC_Charger_Voltage": {"sample": "5206"},
+      "BN_TestMode": {"sample": "0"},
+      "BatteryNotify": {"sample": "0"},
+      "Pump_Express": {"sample": "0"},
+      "charger_log_level": {"sample": "1"},
+      "chg1_current": {"sample": "4294967295"},
+      "chg2_current": {"sample": "4294967295"},
+      "enable_sc": {"sample": "0"},
+      "input_current": {"sample": "4294967295"},
+      "pdc_max_watt": {"sample": "13113000"},
+      "pe20": {"sample": "1"},
+      "pe40": {"sample": "1"},
+      "sc_etime": {"sample": "80000"},
+      "sc_ibat_limit": {"sample": "2000"},
+      "sc_stime": {"sample": "0"},
+      "sc_tuisoc": {"sample": "80"},
+      "sw_jeita": {"sample": "0"}
+    }
+  },
+  "platform_battery": {
+    "entries": {
+      "BAT_EC": "0:0",
+      "BAT_HEALTH": "",
+      "Battery_Temperature": "65535",
+      "FG_Battery_CurrentConsumption": "-219",
+      "FG_daemon_disable": "0",
+      "FG_daemon_log_level": "3",
+      "FG_meter_resistance": "100",
+      "Power_Off_Voltage": "3400",
+      "Power_On_Voltage": "3450",
+      "UI_SOC": "65535",
+      "disable_nafg": "0",
+      "ntc_disable_nafg": "0",
+      "reset_aging_factor": "0",
+      "reset_battery_cycle": "0",
+      "shutdown_condition_enable": "0",
+      "uisoc_update_type": "0"
+    }
+  },
+  "thermal_zones": [
+    {"zone": 0, "type": "mtktsbattery", "temp_millic": 32000},
+    {"zone": 1, "type": "mtktsAP", "temp_millic": 35343},
+    {"zone": 2, "type": "mtktsbtsmdpa", "temp_millic": 32780},
+    {"zone": 3, "type": "mtktsbtsnrpa", "temp_millic": 32930},
+    {"zone": 4, "type": "mtktscpu", "temp_millic": 37872},
+    {"zone": 5, "type": "mtktspa", "temp_millic": -127000},
+    {"zone": 6, "type": "mtktspmic", "temp_millic": 35707},
+    {"zone": 7, "type": "mtktswmt", "temp_millic": 38000},
+    {"zone": 8, "type": "tzimgs0", "temp_millic": -127000},
+    {"zone": 9, "type": "tzimgs1", "temp_millic": -127000},
+    {"zone": 10, "type": "tzimgs2", "temp_millic": -127000},
+    {"zone": 11, "type": "tzimgs3", "temp_millic": -127000},
+    {"zone": 12, "type": "tzimgs4", "temp_millic": -127000},
+    {"zone": 13, "type": "tzimgs5", "temp_millic": -127000},
+    {"zone": 14, "type": "tzimgs6", "temp_millic": -127000},
+    {"zone": 15, "type": "tzimgs7", "temp_millic": -127000},
+    {"zone": 16, "type": "tzimgs8", "temp_millic": -127000},
+    {"zone": 17, "type": "tzimgs9", "temp_millic": -127000},
+    {"zone": 18, "type": "tzimgs10", "temp_millic": -127000},
+    {"zone": 19, "type": "tzimgs11", "temp_millic": -127000},
+    {"zone": 20, "type": "tzimgs12", "temp_millic": -127000},
+    {"zone": 21, "type": "battery", "temp_millic": 32200},
+    {"zone": 22, "type": "mtktscharger", "temp_millic": 33000}
+  ],
+  "net_statistics_interfaces": ["ccmni0", "ccmni1", "ap0", "rndis0"],
+  "net_statistics_files": [
+    "collisions", "multicast", "rx_bytes", "rx_compressed", "rx_crc_errors",
+    "rx_dropped", "rx_errors", "rx_fifo_errors", "rx_frame_errors",
+    "rx_length_errors", "rx_missed_errors", "rx_nohandler", "rx_over_errors",
+    "rx_packets", "tx_aborted_errors", "tx_bytes", "tx_carrier_errors",
+    "tx_compressed", "tx_dropped", "tx_errors", "tx_fifo_errors",
+    "tx_heartbeat_errors", "tx_packets", "tx_window_errors"
+  ]
+}

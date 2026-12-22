@@ -1,0 +1,53 @@
+[package]
+name = "linklan-agent"
+version = "1.4.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+description = "On-device REST/SSE control plane, SGP.22 eSIM LPA, Tailscale/DoH router agent for Linklan LA7-5G"
+default-run = "linklan-agent"
+
+[[bin]]
+name = "linklan-agent"
+path = "src/main.rs"
+
+[dependencies]
+argon2 = "0.6"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query", "matched-path"] }
+base64 = "0.23"
+clap = { version = "4.6", features = ["derive", "env"] }
+flate2 = "1.1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hex = "0.4"
+linklan-modem = { path = "../../crates/linklan-modem" }
+linklan-net = { path = "../../crates/linklan-net" }
+linklan-types = { path = "../../crates/linklan-types" }
+linklan-web-assets = { path = "../../crates/linklan-web-assets" }
+hickory-proto = { version = "0.26", default-features = false }
+hickory-resolver = { version = "0.26", default-features = false, features = ["tokio"] }
+hyper = { version = "1", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "http1", "http2", "service"] }
+libc = "0.2"
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "webpki-roots", "http2", "json", "stream"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging", "tls12"] }
+rustls-pki-types = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2.6"
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "time", "process", "signal", "macros"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+toml = "1.0"
+tower-service = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "alloc", "fmt", "registry"] }
+webpki-roots = "1"
+
+[dev-dependencies]
+linklan-cli = { path = "../cli" }
+proptest = "1"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+tempfile = "3"

@@ -1,0 +1,5 @@
+rules:
+  # Style-only suggestion (`$/` vs `./` for local reusable workflows); keep
+  # `./` in altstore-ipa.yml until needed across all workflow engines.
+  self-repository:
+    disable: true

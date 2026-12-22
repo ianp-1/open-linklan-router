@@ -1,0 +1,150 @@
+name: Publish OpenLinklan AltStore files
+
+on:
+  workflow_call:
+    inputs:
+      artifact_name:
+        required: true
+        type: string
+      base_url:
+        required: false
+        type: string
+        default: ""
+      release_notes:
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      ALTSTORE_GIT_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      ipa_url:
+        description: Direct HTTPS download URL of an existing OpenLinklan unsigned IPA
+        required: false
+        default: ""
+        type: string
+      ipa_sha256:
+        description: SHA-256 of that IPA
+        required: false
+        default: ""
+        type: string
+      base_url:
+        description: HTTPS pages URL without source.json
+        required: false
+        default: ""
+        type: string
+      release_notes:
+        description: Optional release notes for AltStore listing
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: Skip AltStore git push
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-linklan-altstore-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download built IPA
+        if: inputs.artifact_name != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: ${{ runner.temp }}/ipa-artifacts
+
+      - name: Verify built IPA checksum
+        if: inputs.artifact_name != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ipa-artifacts"
+          sha256sum --check OpenLinklan-unsigned.ipa.sha256
+          cp OpenLinklan-unsigned.ipa "$RUNNER_TEMP/OpenLinklan.ipa"
+
+      - name: Download existing IPA and verify checksum
+        if: inputs.artifact_name == '' && inputs.ipa_url != ''
+        env:
+          IPA_URL: ${{ inputs.ipa_url }}
+          IPA_SHA256: ${{ inputs.ipa_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$IPA_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          curl --fail --location --proto '=https' --proto-redir '=https' \
+            --max-time 300 --output "$RUNNER_TEMP/OpenLinklan.ipa" "$IPA_URL"
+          printf '%s  %s\n' "$IPA_SHA256" "$RUNNER_TEMP/OpenLinklan.ipa" | sha256sum --check
+
+      - name: Package OpenLinklan IPA and app metadata
+        if: (inputs.artifact_name != '' || inputs.ipa_url != '') && inputs.base_url != ''
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        shell: bash
+        run: |
+          args=("$RUNNER_TEMP/OpenLinklan.ipa" --base-url "$BASE_URL" --output "$RUNNER_TEMP/altstore-site")
+          if [ -n "$RELEASE_NOTES" ]; then
+            args+=(--release-notes "$RELEASE_NOTES")
+          fi
+          python3 apps/ios/scripts/altstore-source.py "${args[@]}"
+
+      - name: Publish to configured AltStore repository
+        env:
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
+          IPA_URL: ${{ inputs.ipa_url }}
+          BASE_URL: ${{ inputs.base_url }}
+          ALTSTORE_GIT_SERVER: ${{ vars.ALTSTORE_GIT_SERVER }}
+          ALTSTORE_GIT_REPO: ${{ vars.ALTSTORE_GIT_REPO }}
+          ALTSTORE_GIT_TOKEN: ${{ secrets.ALTSTORE_GIT_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == "true" || -z "${ALTSTORE_GIT_TOKEN:-}" || -z "${ALTSTORE_GIT_SERVER:-}" || -z "${ALTSTORE_GIT_REPO:-}" || -z "${BASE_URL:-}" ]]; then
+            echo "::notice::Skipping AltStore publish (dry_run or ALTSTORE_GIT_SERVER/ALTSTORE_GIT_REPO/ALTSTORE_GIT_TOKEN/ALTSTORE_BASE_URL not configured)."
+            exit 0
+          fi
+          if [[ -z "${ARTIFACT_NAME:-}" && -z "${IPA_URL:-}" ]]; then
+            echo "::error::Provide ipa_url and ipa_sha256 when running altstore-pages.yml directly."
+            exit 1
+          fi
+          server="${ALTSTORE_GIT_SERVER%/}"
+          repository="${ALTSTORE_GIT_REPO}"
+          if [[ ! "$server" =~ ^https://[A-Za-z0-9._:-]+$ ]]; then
+            echo "::error::ALTSTORE_GIT_SERVER must be an https:// origin."
+            exit 1
+          fi
+          if [[ ! "$repository" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::ALTSTORE_GIT_REPO must be owner/repo."
+            exit 1
+          fi
+          auth="$(printf '%s' "oauth2:$ALTSTORE_GIT_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.$server/.extraheader"
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
+          export GIT_TERMINAL_PROMPT=0
+          bash apps/ios/scripts/publish-altstore.sh \
+            "$RUNNER_TEMP/altstore-site" "$server/$repository.git" \
+            "$RUNNER_TEMP/altstore-publish"

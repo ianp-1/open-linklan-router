@@ -1,0 +1,9 @@
+{
+  "stealth_mode": false,
+  "leds": [
+    {"name":"mled","sysfs_path":"/sys/class/leds/mled/brightness","brightness":7,"max_brightness":12,"trigger":"cc_mode"},
+    {"name":"mt6360_5G","sysfs_path":"/sys/class/leds/mt6360_5G/brightness","brightness":10,"max_brightness":12,"trigger":"cc_mode"},
+    {"name":"mt6360_green","sysfs_path":"/sys/class/leds/mt6360_green/brightness","brightness":30,"max_brightness":30,"trigger":"none"},
+    {"name":"mt6360_red","sysfs_path":"/sys/class/leds/mt6360_red/brightness","brightness":0,"max_brightness":12,"trigger":"none"}
+  ]
+}

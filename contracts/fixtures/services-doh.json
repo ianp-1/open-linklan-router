@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "listen_addr": "0.0.0.0:5354",
+  "provider": "cloudflare",
+  "custom_url": null,
+  "nextdns_profile_id": null,
+  "bootstrap_ips": ["1.1.1.1", "9.9.9.9"],
+  "queries_total": 1842,
+  "cache_hits": 1124,
+  "cache_misses": 718,
+  "cache_size": 312,
+  "cache_capacity": 500,
+  "upstream_errors": 0
+}

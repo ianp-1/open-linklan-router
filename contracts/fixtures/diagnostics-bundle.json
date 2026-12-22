@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-17T09:41:18.420Z",
+  "router_model": "LA7-5G",
+  "firmware_version": "1.0.0",
+  "active_slot": "a",
+  "health": {
+    "status": "ok",
+    "rss_bytes": 6815744,
+    "fd_count": 34,
+    "uptime_s": 14820,
+    "active_slot": "a",
+    "version": "1.0.0",
+    "build_seq": 42,
+    "trial_active": false,
+    "trial_seconds_remaining": 0,
+    "rild_connected": true,
+    "last_panic_summary": null,
+    "last_rollback_reason": null,
+    "timestamp": "2026-12-17T09:41:18.420Z"
+  },
+  "last_panic_summary": null,
+  "last_rollback_reason": null,
+  "rild_error_counts": {"timeout": 0, "desync_reconnect": 1, "cme_100": 0},
+  "iptables_diff": [
+    "-A INPUT -i ap0 -p tcp --dport 8882 -j DROP",
+    "-A INPUT -i rndis0 -p tcp --dport 8882 -j DROP",
+    "-A tetherctrl_FORWARD -i tailscale0 -o ap0 -j ACCEPT",
+    "-A tetherctrl_FORWARD -i ap0 -o tailscale0 -j ACCEPT"
+  ],
+  "ip_rules": ["5500: from all fwmark 0x80000/0xff0000 lookup ccmni1", "18000: from all iif ap0 lookup ccmni1"],
+  "debloat_disabled_packages": ["com.android.launcher3", "com.android.inputmethod.latin", "com.jintaiyi.update", "cn.kte.mifi"],
+  "recent_logs": [
+    "2026-12-17T09:40:01.105Z INFO linklan_agent::modem rild-atci connected on slot 1",
+    "2026-12-17T09:40:02.210Z INFO linklan_agent::net tailscale0 rule 5500 active, tether_offload_disabled=1",
+    "2026-12-17T09:41:18.002Z INFO linklan_agent::events sse subscriber connected (total=1)"
+  ],
+  "redacted": true
+}

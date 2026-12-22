@@ -1,0 +1,23 @@
+{
+  "gsm_mask": "00000002",
+  "umts_mask": "00000091",
+  "lte_mask": "880800D5000007A0",
+  "nr_mask": "080800D5000001A000003000",
+  "nr_cap_mask": "080000D50000008000003000",
+  "lte_bands": [
+    {"band":1,"label":"B1 (2100)","supported":true,"enabled":true},
+    {"band":3,"label":"B3 (1800)","supported":true,"enabled":true},
+    {"band":7,"label":"B7 (2600)","supported":true,"enabled":true},
+    {"band":20,"label":"B20 (800)","supported":true,"enabled":true},
+    {"band":41,"label":"B41 (2500)","supported":true,"enabled":true},
+    {"band":66,"label":"B66 (AWS-3)","supported":true,"enabled":true}
+  ],
+  "nr_bands": [
+    {"band":1,"label":"n1 (2100)","supported":true,"enabled":true},
+    {"band":28,"label":"n28 (700)","supported":true,"enabled":true},
+    {"band":41,"label":"n41 (2500)","supported":true,"enabled":true},
+    {"band":77,"label":"n77 (3700)","supported":true,"enabled":true},
+    {"band":78,"label":"n78 (3500)","supported":true,"enabled":true}
+  ],
+  "cell_lock": {"locked": false, "rat": null, "arfcn": null, "pci": null, "lock_mode": null}
+}

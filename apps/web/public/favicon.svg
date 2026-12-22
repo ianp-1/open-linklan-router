@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="32" height="32">
+  <defs>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A7CFF" />
+      <stop offset="100%" stop-color="#0052C2" />
+    </linearGradient>
+    <linearGradient id="relayGrad" x1="0" y1="246" x2="0" y2="778" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF6FF" />
+      <stop offset="100%" stop-color="#C2E3FF" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#tileBg)" />
+  <g>
+    <path d="M 438 324 H 629 M 395 700 H 586" fill="none" stroke="url(#relayGrad)" stroke-width="44" stroke-linecap="butt" />
+    <path d="M 404.6 404.6 L 619.4 619.4" fill="none" stroke="#FFFFFF" stroke-width="56" stroke-linecap="butt" />
+    <circle cx="700" cy="324" r="78" fill="url(#relayGrad)" />
+    <circle cx="324" cy="700" r="78" fill="url(#relayGrad)" />
+    <circle cx="324" cy="324" r="94" fill="none" stroke="#FFFFFF" stroke-width="52" />
+    <circle cx="700" cy="700" r="94" fill="none" stroke="#FFFFFF" stroke-width="52" />
+  </g>
+</svg>

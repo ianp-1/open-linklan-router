@@ -1,0 +1,30 @@
+{
+  "preset": "two_button_nav",
+  "intercept_power_button": true,
+  "bindings": {
+    "power_short": "nav_prev",
+    "power_double": "screen_sleep",
+    "power_long": "screen_sleep",
+    "side_short": "nav_next",
+    "side_double": "nav_prev",
+    "side_long": "toggle_signal_finder",
+    "chord_short": "confirm",
+    "chord_long": "clear_rf_locks"
+  },
+  "timing": {
+    "hold_ms": 1200,
+    "double_tap_ms": 320,
+    "chord_window_ms": 240,
+    "poweroff_hold_ms": 4000
+  },
+  "runtime": {
+    "evdev_available": true,
+    "uinput_available": true,
+    "grab_active": true,
+    "input_device": "/dev/input/event1",
+    "last_trigger": "chord_short",
+    "last_action": "confirm",
+    "last_feedback": "OK",
+    "last_event_at": "2026-12-21T09:15:00.120Z"
+  }
+}

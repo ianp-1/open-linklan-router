@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "target": "http://127.0.0.1:19091/_sim/speedtest",
+  "dl_mbps": 142.8,
+  "ul_mbps": 46.5,
+  "idle_rtt_ms": 18.4,
+  "loaded_rtt_ms": 34.2,
+  "bloat_ms": 15.8,
+  "grade": "A",
+  "bytes_downloaded": 4194304,
+  "bytes_uploaded": 1048576,
+  "duration_ms": 2150,
+  "timestamp": "2026-12-20T09:40:00.000Z"
+}

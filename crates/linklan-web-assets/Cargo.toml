@@ -1,0 +1,10 @@
+[package]
+name = "linklan-web-assets"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+description = "Embedded pre-gzipped Web Console assets isolated from linklan-agent compilation"
+
+[build-dependencies]
+flate2 = "1.1"

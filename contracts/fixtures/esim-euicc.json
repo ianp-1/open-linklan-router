@@ -1,0 +1,12 @@
+{
+  "slot": 1,
+  "eid": "89049032000000000000000000009012",
+  "eid_masked": "8904...9012",
+  "active_iccid": "89012600000000001234",
+  "single_flight_locked": false,
+  "pending_notifications_count": 1,
+  "profiles": [
+    {"iccid":"89012600000000001234","iccidMasked":"8901...1234","slot":1,"state":"enabled","serviceProviderName":"TestGlobal Roam","profileClass":"operational","nickname":"Primary Travel 5G"},
+    {"iccid":"8901000000000000000F","iccidMasked":"8901...000F","slot":1,"state":"disabled","serviceProviderName":"TestLocal Data","profileClass":"operational","nickname":null}
+  ]
+}

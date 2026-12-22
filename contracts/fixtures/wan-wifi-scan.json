@@ -1,0 +1,37 @@
+{
+  "radio_enabled": true,
+  "scanned_at": "2026-12-17T09:44:12.040Z",
+  "stale": false,
+  "networks": [
+    {
+      "ssid": "OpenLinklan_Hotel",
+      "bssid_masked": "02:aa:bb:**:**:01",
+      "band": "2.4ghz",
+      "freq_mhz": 2437,
+      "rssi_dbm": -58,
+      "security": "wpa2",
+      "saved": true,
+      "dbdc_preferred": true
+    },
+    {
+      "ssid": "OpenLinklan_Hotel_5G",
+      "bssid_masked": "02:aa:bb:**:**:02",
+      "band": "5ghz",
+      "freq_mhz": 5180,
+      "rssi_dbm": -64,
+      "security": "wpa2_wpa3",
+      "saved": false,
+      "dbdc_preferred": false
+    },
+    {
+      "ssid": "Lobby_Guest_Demo",
+      "bssid_masked": "02:aa:bb:**:**:03",
+      "band": "2.4ghz",
+      "freq_mhz": 2412,
+      "rssi_dbm": -71,
+      "security": "open",
+      "saved": false,
+      "dbdc_preferred": true
+    }
+  ]
+}

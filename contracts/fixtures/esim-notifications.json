@@ -1,0 +1,6 @@
+{
+  "slot": 1,
+  "notifications": [
+    {"seq_number":7,"profile_management_operation":"install","notification_address":"smdp.example.test","iccid_masked":"8901...1234","event_tag":"BF2B","pending":true,"attempts":1,"last_error":null}
+  ]
+}

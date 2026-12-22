@@ -1,0 +1,20 @@
+id: 1
+event: Telemetry
+data: {"type":"Telemetry","data":{"timestamp":"2026-12-17T09:41:17.420Z","dl_mbps":144.8,"ul_mbps":31.4,"rsrp":-84.5,"sinr":18.1,"rsrq":-9.2,"rssi":-56.4,"signal_quality":"strong","ca_summary":"n78 100 MHz + n41 60 MHz","primary_band":"n78","carrier_name":"TestCarrier 5G","network_mode":"5G NR SA","event_marker":null}}
+
+: ping
+
+id: 2
+event: Power
+data: {"type":"Power","data":{"timestamp":"2026-12-17T09:41:18.420Z","battery_pct":80,"charging_state":"Capped","charging_watts":0.0,"enable_sc":true,"sc_tuisoc":80,"charge_full_design_anomaly":true,"highest_temp_c":53.6,"thermals":[{"zone_id":3,"key":"mtktsbtsnrpa","label":"5G NR PA","temp_c":53.6,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":true},{"zone_id":4,"key":"mtktscpu","label":"CPU","temp_c":48.2,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":2,"key":"mtktsbtsmdpa","label":"Modem PA","temp_c":46.1,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":7,"key":"mtktswmt","label":"Wi-Fi / BT","temp_c":41.4,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":1,"key":"mtktsAP","label":"AP SoC","temp_c":39.8,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":6,"key":"mtktspmic","label":"PMIC","temp_c":38.5,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":22,"key":"mtktscharger","label":"Charger IC","temp_c":35.1,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},{"zone_id":0,"key":"mtktsbattery","label":"Battery","temp_c":32.2,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false}]}}
+
+: Last-Event-ID: 2
+
+id: 3
+event: Clients
+data: {"type":"Clients","data":{"timestamp":"2026-12-17T09:41:19.105Z","total_count":2,"wifi_count":1,"usb_count":1,"clients":[{"id":"cli_usb_01","name":"Field-Workstation-USB","category":"laptop","connection":"usb-rndis","interface":"rndis0","ip":"192.168.42.129","mac_masked":"02:00:**:**:00:02","channel":null,"signal_dbm":null,"rx_mbps":null,"tx_mbps":null,"rx_bytes":124857600,"tx_bytes":38421000,"connected_s":5420,"blocked":false,"hostname":"Field-Workstation-USB","vendor":"Apple","model":"MacBook Pro","icon":"macbook","mac_randomized":true,"custom_name":false},{"id":"cli_wifi_02","name":"Test-iPhone-18-Pro","category":"phone","connection":"wifi-5g","interface":"ap0","ip":"192.168.43.24","mac_masked":"02:00:**:**:00:03","channel":"149 (5 GHz)","signal_dbm":-52.0,"rx_mbps":86.4,"tx_mbps":21.2,"rx_bytes":452198400,"tx_bytes":94371840,"connected_s":3180,"blocked":false,"hostname":"iPhone","vendor":"Apple","model":"iPhone 18 Pro","icon":"iphone","mac_randomized":true,"custom_name":false}]}}
+
+id: 4
+event: Telemetry
+data: {"type":"Telemetry","data":{"timestamp":"2026-12-17T09:41:19.420Z","dl_mbps":148.4,"ul_mbps":32.1,"rsrp":-84.0,"sinr":18.5,"rsrq":-9.0,"rssi":-56.0,"signal_quality":"strong","ca_summary":"n78 100 MHz + n41 60 MHz","primary_band":"n78","carrier_name":"TestCarrier 5G","network_mode":"5G NR SA","event_marker":"CA active (+n41)"}}
+

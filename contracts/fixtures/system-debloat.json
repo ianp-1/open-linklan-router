@@ -1,0 +1,18 @@
+{
+  "tier1_enabled": true,
+  "tier2_enabled": true,
+  "reclaimed_pss_mb": 358.2,
+  "presets": [
+    {"tier":1,"name":"Tier 1 Safe Router Cleanup","description":"Disables unused launcher, IME, FOTA, cell-broadcast, search, and non-critical media/GNSS/logger daemons.","estimated_pss_mb":239.0,"enabled":true},
+    {"tier":2,"name":"Tier 2 Stock UI & BLE Replacement","description":"Suspends stock cn.kte.mifi (replaced by apps/lcd), LinksField BLE eSIM, and boa :80.","estimated_pss_mb":119.2,"enabled":true}
+  ],
+  "targets": [
+    {"id":"com.android.launcher3","kind":"apk","tier":1,"title":"Stock Quickstep Launcher","pss_mb":59.0,"disabled":true,"reversible":true,"warning":null},
+    {"id":"com.jintaiyi.update","kind":"apk","tier":1,"title":"Vendor FOTA App","pss_mb":18.7,"disabled":true,"reversible":true,"warning":null},
+    {"id":"cn.kte.mifi","kind":"apk","tier":2,"title":"Stock Front LCD & :8882 API","pss_mb":67.0,"disabled":true,"reversible":true,"warning":"Replaced by apps/lcd (<= 25 MB PSS). Re-enabling restores stock LCD and :8882 firewalled on LAN."},
+    {"id":"com.linksfield.android.euicc","kind":"apk","tier":2,"title":"LinksField BLE eSIM Stack","pss_mb":14.4,"disabled":true,"reversible":true,"warning":"Suspends stock Bluetooth GATT eSIM service; apps/api native SGP.22 remains active."},
+    {"id":"com.android.bluetooth","kind":"apk","tier":2,"title":"Android Bluetooth Stack","pss_mb":35.2,"disabled":true,"reversible":true,"warning":"Suspends Bluetooth radio alongside LinksField BLE."},
+    {"id":"boa","kind":"init_service","tier":2,"title":"Stock :80 Web Server","pss_mb":0.72,"disabled":true,"reversible":true,"warning":"RAM-only ctl.stop; automatically restored on reboot."},
+    {"id":"com.android.providers.media.module","kind":"apk","tier":3,"title":"MediaProvider FUSE Storage","pss_mb":44.0,"disabled":false,"reversible":true,"warning":"Tier 3 HIL-gated: system_server holds BIND_AUTO_CREATE FUSE mount on /storage/emulated."}
+  ]
+}

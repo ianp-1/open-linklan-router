@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "ssid": "OpenLinklan_Test",
+  "passphrase": "TestPassphrase123",
+  "passphrase_masked": "Test••••••••123",
+  "band": "5ghz",
+  "channel": 149,
+  "hidden": false,
+  "max_clients": 16,
+  "security_type": "wpa2",
+  "ap_isolate": false,
+  "auto_shutdown_minutes": 0,
+  "tx_power": "normal",
+  "tx_power_supported": true,
+  "tx_power_dbm": 18,
+  "channel_width": "auto",
+  "hw_mode": "auto",
+  "country_code": "US"
+}

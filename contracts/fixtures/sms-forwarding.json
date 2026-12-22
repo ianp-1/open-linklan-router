@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "extract_otp": true,
+  "sinks": {
+    "bark": {"enabled": true, "server_url": "https://bark.example.test", "e2e_configured": true, "time_sensitive": true},
+    "ntfy": {"enabled": false, "topic_url": null, "auth_configured": false},
+    "webhook": {"enabled": false, "url": null, "hmac_configured": false},
+    "smtp": {"enabled": false, "host": null, "port": null, "recipient": null, "auth_configured": false},
+    "sms_to_sms": {"enabled": false, "allowlist": ["+15550148820"]},
+    "apns": {"enabled": false, "paid_team_opted_in": false, "device_count": 0},
+    "web_push": {"enabled": false, "subscription_count": 0}
+  },
+  "retry_queue": {"max_entries": 50, "pending_count": 0, "entries": []}
+}

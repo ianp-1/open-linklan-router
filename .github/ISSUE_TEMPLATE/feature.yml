@@ -1,0 +1,40 @@
+name: Feature Request
+description: Propose a change or new capability
+labels: [feature]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - API / Agent
+        - Web Console
+        - iOS Companion
+        - LCD UI
+        - CLI
+        - Simulator / Build
+        - Multiple / N/A
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Target Environment
+      options:
+        - sim-la7 (virtual simulator)
+        - LA7-5G hardware device
+        - Both / N/A
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal & Scope
+      description: Problem to solve and expected outcome
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete checks that verify done

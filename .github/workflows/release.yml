@@ -1,0 +1,409 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+      build_seq:
+        description: "Monotonic OTA build_seq (defaults to github.run_number)"
+        required: false
+        type: string
+      skip_soak:
+        description: "Skip 10-min soak & mutants on manual dispatch"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "Build & package only (skip GitHub Release and gh-pages deploy)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pre-release-gates:
+    name: "Pre-Release Gates (Guard, Contracts, Web)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run guard, contracts, and web build
+        env:
+          OPEN_LINKLAN_CACHE_DIR: ${{ runner.temp }}/open-linklan-cache
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import yaml" 2>/dev/null; then
+            python3 -m pip install --quiet --break-system-packages pyyaml 2>/dev/null \
+              || python3 -m pip install --quiet pyyaml
+          fi
+          python3 .ci/repo-guard.py --ci
+          python3 .ci/repo-guard.py --self-test
+          node contracts/scripts/validate-contracts.mjs
+          if ! command -v bun >/dev/null 2>&1; then
+            curl -fsSL https://bun.sh/install | bash -s "bun-v1.2.15"
+            export PATH="${HOME}/.bun/bin:${PATH}"
+          fi
+          bun install --cwd apps/web --frozen-lockfile
+          bun run --cwd apps/web lint
+          bun run --cwd apps/web typecheck
+          bun run --cwd apps/web test
+          bun run --cwd apps/web build
+
+      - name: Upload built web dist
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-web-dist
+          path: apps/web/dist
+          if-no-files-found: error
+
+  build-ota-binary:
+    name: "Build & Package Agent (aarch64-musl)"
+    needs: pre-release-gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download built web dist
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: release-web-dist
+          path: apps/web/dist
+
+      - name: Install zig and cargo-zigbuild
+        run: |
+          set -euo pipefail
+          ZIG_VERSION="0.14.0"
+          curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-linux-x86_64-${ZIG_VERSION}.tar.xz" -o "${RUNNER_TEMP}/zig.tar.xz"
+          mkdir -p "${RUNNER_TEMP}/zig"
+          tar -xJf "${RUNNER_TEMP}/zig.tar.xz" --strip-components=1 -C "${RUNNER_TEMP}/zig"
+          echo "${RUNNER_TEMP}/zig" >> "${GITHUB_PATH}"
+          rustup target add aarch64-unknown-linux-musl
+          cargo install --locked cargo-zigbuild
+
+      - name: Build static aarch64-musl agent binary
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target-musl
+          ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/zig-cache
+        run: |
+          set -euo pipefail
+          cargo zigbuild --manifest-path apps/api/Cargo.toml --release --target aarch64-unknown-linux-musl
+          BIN="${CARGO_TARGET_DIR}/aarch64-unknown-linux-musl/release/linklan-agent"
+          test -f "$BIN"
+          ! readelf -d "$BIN" 2>/dev/null | grep -q 'NEEDED'
+          mkdir -p release-dist
+          cp "$BIN" release-dist/linklan-agent-aarch64-musl
+          cp apps/api/scripts/start.sh release-dist/start.sh
+          cp apps/api/scripts/uninstall.sh release-dist/uninstall.sh
+
+      - name: Run optional sim-la7 soak (unless skipped)
+        if: github.event_name != 'workflow_dispatch' || inputs.skip_soak != true
+        run: |
+          set -euo pipefail
+          chmod +x scripts/soak-sim-la7.sh
+          ./scripts/soak-sim-la7.sh --duration 600
+
+      - name: Generate CHANGELOG.md excerpt
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          PREV_TAG="$(git tag --sort=-v:refname | grep -Fxv "$TAG" | head -n1 || true)"
+          RANGE="${PREV_TAG:+${PREV_TAG}..}HEAD"
+          {
+            echo "# Changelog"
+            echo ""
+            echo "## ${TAG} ($(date -u +%Y-%m-%d))"
+            echo ""
+            git log --no-merges --pretty=format:'- %s (%h)' "$RANGE"
+            echo ""
+            if [ -f CHANGELOG.md ]; then
+              echo ""
+              sed '1{/^# Changelog$/d}' CHANGELOG.md
+            fi
+          } > release-dist/CHANGELOG.md
+
+      - name: Upload OTA release payload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-ota-dist
+          path: release-dist
+          if-no-files-found: error
+
+  ios-stable-ipa:
+    name: "Build Stable AltStore IPA"
+    needs: pre-release-gates
+    continue-on-error: true
+    runs-on: macos-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build unsigned arm64 IPA via build-ipa.sh
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          IPA_NAME="OpenLinklan-${TAG}.ipa"
+          mkdir -p release-ios
+          IPA_RUN_NUMBER="${GITHUB_RUN_NUMBER}" IPA_COMMIT_SHA="${GITHUB_SHA}" \
+            bash apps/ios/scripts/build-ipa.sh release-ios
+          mv release-ios/OpenLinklan-unsigned.ipa "release-ios/${IPA_NAME}"
+
+      - name: Upload stable IPA artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-ios-ipa
+          path: release-ios/*.ipa
+          if-no-files-found: error
+
+  build-cli-linux:
+    name: "Build CLI (Linux x86_64 & aarch64 musl)"
+    needs: pre-release-gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build static Linux musl CLI archives
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target-musl
+          ZIG_GLOBAL_CACHE_DIR: ${{ runner.temp }}/zig-cache
+        run: |
+          set -euo pipefail
+          ZIG_VERSION="0.14.0"
+          curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-linux-x86_64-${ZIG_VERSION}.tar.xz" -o "${RUNNER_TEMP}/zig.tar.xz"
+          mkdir -p "${RUNNER_TEMP}/zig"
+          tar -xJf "${RUNNER_TEMP}/zig.tar.xz" --strip-components=1 -C "${RUNNER_TEMP}/zig"
+          export PATH="${RUNNER_TEMP}/zig:${PATH}"
+          cargo install --locked cargo-zigbuild
+          mkdir -p release-cli
+          for TARGET in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
+            rustup target add "$TARGET"
+            cargo zigbuild --release -p linklan-cli --target "$TARGET"
+            BIN="${CARGO_TARGET_DIR}/${TARGET}/release/linklan"
+            test -f "$BIN"
+            ! readelf -d "$BIN" 2>/dev/null | grep -q 'NEEDED'
+            ARCHIVE="linklan-${TAG}-${TARGET}.tar.gz"
+            STAGE="$(mktemp -d)"
+            cp "$BIN" "${STAGE}/linklan"
+            chmod 0755 "${STAGE}/linklan"
+            tar -czf "release-cli/${ARCHIVE}" -C "$STAGE" linklan
+            rm -rf "$STAGE"
+            (cd release-cli && sha256sum "$ARCHIVE" > "${ARCHIVE}.sha256")
+          done
+
+      - name: Upload Linux CLI artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-cli-linux
+          path: release-cli/*
+          if-no-files-found: error
+
+  build-cli-macos:
+    name: "Build CLI (macOS arm64)"
+    needs: pre-release-gates
+    runs-on: macos-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build macOS arm64 CLI archive
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          TARGET="aarch64-apple-darwin"
+          rustup target add "$TARGET"
+          cargo build --release -p linklan-cli --target "$TARGET"
+          BIN="target/${TARGET}/release/linklan"
+          test -f "$BIN"
+          mkdir -p release-cli
+          ARCHIVE="linklan-${TAG}-${TARGET}.tar.gz"
+          STAGE="$(mktemp -d)"
+          cp "$BIN" "${STAGE}/linklan"
+          chmod 0755 "${STAGE}/linklan"
+          tar -czf "release-cli/${ARCHIVE}" -C "$STAGE" linklan
+          rm -rf "$STAGE"
+          (cd release-cli && shasum -a 256 "$ARCHIVE" > "${ARCHIVE}.sha256")
+
+      - name: Upload macOS CLI artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-cli-macos
+          path: release-cli/*
+          if-no-files-found: error
+
+  build-cli-windows:
+    name: "Build CLI (Windows x86_64 MSVC)"
+    needs: pre-release-gates
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Windows x86_64 MSVC CLI archive
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $Target = "x86_64-pc-windows-msvc"
+          $Tag = $env:TAG
+          rustup target add $Target
+          cargo build --release -p linklan-cli --target $Target
+          $Bin = "target/$Target/release/linklan.exe"
+          if (-not (Test-Path $Bin)) { throw "Missing $Bin" }
+          New-Item -ItemType Directory -Force -Path "release-cli" | Out-Null
+          $Stage = New-Item -ItemType Directory -Force -Path "release-cli-stage"
+          Copy-Item -Path $Bin -Destination (Join-Path $Stage.FullName "linklan.exe") -Force
+          $Archive = "linklan-$Tag-$Target.zip"
+          $ArchivePath = Join-Path "release-cli" $Archive
+          Compress-Archive -Path (Join-Path $Stage.FullName "linklan.exe") -DestinationPath $ArchivePath -Force
+          Remove-Item -Recurse -Force $Stage.FullName
+          $Hash = (Get-FileHash -Algorithm SHA256 -Path $ArchivePath).Hash.ToLowerInvariant()
+          [System.IO.File]::WriteAllText((Join-Path (Resolve-Path "release-cli").Path "$Archive.sha256"), "$Hash  $Archive`n")
+
+      - name: Upload Windows CLI artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-cli-windows
+          path: release-cli/*
+          if-no-files-found: error
+
+  publish:
+    name: "Publish GitHub Release & gh-pages OTA/AltStore"
+    needs: [build-ota-binary, ios-stable-ipa, build-cli-linux, build-cli-macos, build-cli-windows]
+    if: always() && needs.build-ota-binary.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: artifacts
+
+      - name: Publish GitHub Release
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          FILES=(artifacts/release-ota-dist/*)
+          if compgen -G "artifacts/release-ios-ipa/*.ipa" >/dev/null; then
+            FILES+=(artifacts/release-ios-ipa/*.ipa)
+          fi
+          for dir in artifacts/release-cli-linux artifacts/release-cli-macos artifacts/release-cli-windows; do
+            if [ -d "$dir" ]; then
+              for f in "$dir"/*; do
+                [ -f "$f" ] && FILES+=("$f")
+              done
+            fi
+          done
+          if compgen -G "artifacts/release-cli-*/*.sha256" >/dev/null; then
+            cat artifacts/release-cli-*/*.sha256 | LC_ALL=C sort -k2 > "artifacts/linklan-${TAG}-SHA256SUMS.txt"
+            FILES+=("artifacts/linklan-${TAG}-SHA256SUMS.txt")
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --title "open-linklan ${TAG}" \
+              --notes-file artifacts/release-ota-dist/CHANGELOG.md \
+              --verify-tag
+          fi
+
+      - name: Prepare gh-pages OTA & AltStore bundle
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          BASE_URL="https://${REPO_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          mkdir -p gh-pages-out/stable
+          if [ -f artifacts/release-ota-dist/manifest.v1.json ] && [ -f artifacts/release-ota-dist/manifest.v1.json.sig ]; then
+            cp artifacts/release-ota-dist/manifest.v1.json gh-pages-out/stable/manifest.v1.json
+            cp artifacts/release-ota-dist/manifest.v1.json.sig gh-pages-out/stable/manifest.v1.json.sig
+            cp artifacts/release-ota-dist/manifest.v1.json gh-pages-out/manifest.v1.json
+            cp artifacts/release-ota-dist/manifest.v1.json.sig gh-pages-out/manifest.v1.json.sig
+          fi
+          IPA_PATH="$(ls artifacts/release-ios-ipa/*.ipa 2>/dev/null | head -n1 || true)"
+          if [ -n "$IPA_PATH" ] && [ -f "$IPA_PATH" ]; then
+            python3 apps/ios/scripts/altstore-source.py "$IPA_PATH" \
+              --base-url "$BASE_URL" \
+              --output gh-pages-out \
+              --release-notes "Stable release ${TAG}."
+            python3 - "$BASE_URL" <<'PY'
+          import json, pathlib, sys
+          app = json.loads(pathlib.Path("gh-pages-out/open-linklan/app.json").read_text(encoding="utf-8"))
+          src = {
+              "name": "open-linklan",
+              "identifier": "com.openlinklan.altstore",
+              "sourceURL": f"{sys.argv[1]}/apps.json",
+              "apps": [app],
+          }
+          pathlib.Path("gh-pages-out/apps.json").write_text(json.dumps(src, indent=2) + "\n", encoding="utf-8")
+          PY
+          fi
+
+      - name: Deploy gh-pages
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        uses: peaceiris/actions-gh-pages@329bcc8f12caed2cefe5a5b80781499a6f3b361b
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: ./gh-pages-out
+          keep_files: true
+          commit_message: "release(${{ github.event.inputs.tag || github.ref_name }}): publish OTA manifest and AltStore source"

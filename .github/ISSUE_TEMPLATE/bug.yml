@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a defect or unexpected behavior
+labels: [bug]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - API / Agent
+        - Web Console
+        - iOS Companion
+        - LCD UI
+        - CLI
+        - Simulator / Build
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - sim-la7 (virtual simulator)
+        - LA7-5G hardware device
+        - Both / N/A
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Device Firmware / App Version
+      placeholder: "e.g. open-linklan v1.4.0, LA7-5G OEM firmware build (if applicable)"
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Observed vs expected behavior and minimal repro steps
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs / Version
+      description: Relevant redacted error output or commit SHA (do not paste IMEI, IMSI, ICCID, EID, MACs, phone numbers, or tokens)

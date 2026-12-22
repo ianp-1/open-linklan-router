@@ -1,0 +1,13 @@
+[package]
+name = "linklan-modem"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+description = "Pure AT modem parsers, denylist, and SGP.22 BER-TLV codecs for open-linklan"
+
+[dependencies]
+linklan-types = { path = "../linklan-types" }
+
+[dev-dependencies]
+proptest = "1"

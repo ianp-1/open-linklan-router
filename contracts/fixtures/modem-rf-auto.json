@@ -1,0 +1,34 @@
+{
+  "config": {
+    "enabled": true,
+    "mode": "auto",
+    "auto_band_sweep": true,
+    "auto_self_heal": true,
+    "auto_ca_verify": true,
+    "rf_map_enabled": true,
+    "dead_man_rollback_s": 90,
+    "idle_threshold_kbps": 100
+  },
+  "status": {
+    "state": "monitoring",
+    "arbitrator_owner": null,
+    "active_preset": "auto",
+    "rollback_armed": false,
+    "rollback_deadline_s": null,
+    "last_action": null,
+    "self_heal_stage": 0,
+    "cfun_resets_1h": 0,
+    "mobility_state": "stationary",
+    "rf_map_entries": 1,
+    "current_tower_hash_prefix": "9f86d081",
+    "signal_finder_active": false,
+    "signal_finder_expires_s": null,
+    "recent_events": [
+      {
+        "timestamp": "2026-12-20T12:00:00.000Z",
+        "kind": "ca_verify",
+        "detail": "re-enabled AT+ECASW=1"
+      }
+    ]
+  }
+}

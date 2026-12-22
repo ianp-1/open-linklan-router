@@ -1,0 +1,32 @@
+{
+  "profiles": [
+    {
+      "profile_key": "p_demo_home01",
+      "label": "Home 5G",
+      "carrier": "TestCarrier 5G",
+      "country_mcc": "310",
+      "roaming_allowed": false,
+      "monthly_quota_mb": 51200,
+      "billing_day": 1,
+      "expires_at": "2027-01-01T00:00:00.000Z",
+      "priority": 10,
+      "bound_apn": "internet",
+      "slot": 1,
+      "used_mb": 4200,
+      "updated_at": "2026-12-20T09:00:00.000Z"
+    },
+    {
+      "profile_key": "p_demo_travel02",
+      "label": "Travel Backup",
+      "carrier": "RoamTest",
+      "country_mcc": "208",
+      "roaming_allowed": true,
+      "monthly_quota_mb": 10240,
+      "billing_day": 15,
+      "priority": 20,
+      "slot": 0,
+      "used_mb": 256,
+      "updated_at": "2026-12-20T09:05:00.000Z"
+    }
+  ]
+}

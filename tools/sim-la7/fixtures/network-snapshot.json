@@ -1,0 +1,77 @@
+{
+  "kernel": {
+    "ip6tables_nat_error": "ip6tables v1.8.4 (legacy): can't initialize ip6tables table `nat': Table does not exist (do you need to insmod?)"
+  },
+  "iptables_chains": {
+    "filter_custom": [
+      "MINIUPNPD", "bw_FORWARD", "bw_INPUT", "bw_OUTPUT", "bw_costly_ccmni1",
+      "bw_costly_shared", "bw_data_saver", "bw_global_alert", "bw_happy_box",
+      "bw_penalty_box", "domain_blacklists", "domain_whitelists", "fw_FORWARD",
+      "fw_INPUT", "fw_OUTPUT", "ip_blacklists", "ip_whitelists", "kte_policy",
+      "oem_cta_all", "oem_cta_mobile", "oem_data", "oem_fwd", "oem_in",
+      "oem_out", "oem_priot", "oem_priou", "oem_wpfa", "st_OUTPUT",
+      "st_clear_caught", "st_clear_detect", "st_penalty_log",
+      "st_penalty_reject", "tetherctrl_FORWARD", "tetherctrl_counters"
+    ],
+    "nat_highlights": [
+      "-A POSTROUTING -j tetherctrl_nat_POSTROUTING",
+      "-A tetherctrl_nat_POSTROUTING -o ccmni1 -j MASQUERADE"
+    ],
+    "mangle_highlights": [
+      "-A routectrl_mangle_INPUT -i rndis0 -j MARK --set-xmark 0x30063/0xffefffff",
+      "-A routectrl_mangle_INPUT -i ccmni1 -j MARK --set-xmark 0x30068/0xffefffff",
+      "-A routectrl_mangle_INPUT -i ccmni0 -j MARK --set-xmark 0xf0069/0xffefffff",
+      "-A routectrl_mangle_INPUT -i ap0 -j MARK --set-xmark 0x30063/0xffefffff",
+      "-A tetherctrl_mangle_FORWARD -p tcp -m tcp --tcp-flags SYN SYN -j TCPMSS --clamp-mss-to-pmtu"
+    ]
+  },
+  "ip_rules_v4_and_v6_identical_priorities": [
+    "0: from all lookup local",
+    "10000: from all fwmark 0xc0000/0xd0000 lookup legacy_system",
+    "10500: from all iif lo oif rndis0 uidrange 0-0 lookup rndis0",
+    "10500: from all iif lo oif ccmni1 uidrange 0-0 lookup ccmni1",
+    "10500: from all iif lo oif ccmni0 uidrange 0-0 lookup ccmni0",
+    "10500: from all iif lo oif ap0 uidrange 0-0 lookup rndis0",
+    "13000: from all fwmark 0x10063/0x1ffff iif lo lookup rndis0",
+    "13000: from all fwmark 0x10068/0x1ffff iif lo lookup ccmni1",
+    "13000: from all fwmark 0xd0069/0xdffff iif lo lookup ccmni0",
+    "14000: from all iif lo oif rndis0 lookup rndis0",
+    "14000: from all iif lo oif ccmni1 lookup ccmni1",
+    "14000: from all fwmark 0xc0000/0xc0000 iif lo oif ccmni0 lookup ccmni0",
+    "14000: from all iif lo oif ap0 lookup rndis0",
+    "15000: from all fwmark 0x0/0x10000 lookup legacy_system",
+    "16000: from all fwmark 0x0/0x10000 lookup legacy_network",
+    "17000: from all fwmark 0x0/0x10000 lookup rndis0",
+    "18000: from all iif rndis0 lookup ccmni1",
+    "18000: from all iif ap0 lookup ccmni1",
+    "19000: from all fwmark 0x68/0x1ffff iif lo lookup ccmni1",
+    "22000: from all fwmark 0x0/0xffff iif lo lookup ccmni1",
+    "32000: from all unreachable"
+  ],
+  "sanitized_routes": {
+    "ipv4": [
+      "192.168.42.0/24 dev rndis0 table rndis0 proto static scope link",
+      "192.168.43.0/24 dev ap0 table rndis0 proto static scope link",
+      "default via 203.0.113.11 dev ccmni0 table ccmni0 proto static",
+      "default via 203.0.113.10 dev ccmni1 table ccmni1 proto static"
+    ],
+    "ipv6": [
+      "fe80::/64 dev rndis0 table rndis0 proto static metric 1024",
+      "fe80::/64 dev ap0 table rndis0 proto static metric 1024",
+      "2001:db8:1::/64 dev ccmni0 table ccmni0 proto static metric 1024",
+      "default via fe80::5 dev ccmni0 table ccmni0 proto ra metric 1024"
+    ]
+  },
+  "softap_sanitized": {
+    "hostapd_cli_status_sample": {
+      "state": "ENABLED",
+      "phy": "phy0",
+      "freq": 5745,
+      "channel": 149,
+      "bss[0]": "ap0",
+      "bssid[0]": "02:00:00:00:00:01",
+      "ssid[0]": "OpenLinklan_Test",
+      "num_sta[0]": 1
+    }
+  }
+}

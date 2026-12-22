@@ -1,0 +1,4 @@
+build/
+*.apk
+*.pk8
+*.pem

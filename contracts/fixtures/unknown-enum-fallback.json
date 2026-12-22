@@ -1,0 +1,15 @@
+{
+  "signal_quality": "ultra_5g_future",
+  "stock_lcd_mode": "eink_future",
+  "esim_profile_state": "carrier_suspended",
+  "esim_profile_class": "iot_m2m",
+  "esim_download_phase": "verifying_signature",
+  "client_connection": "usb4_ethernet",
+  "client_category": "wearable",
+  "ota_trial_status": "staged_awaiting_window",
+  "thermal_severity": "critical_throttle",
+  "sms_delivery_status": "carrier_deferred",
+  "nr_mode": "nr_vonr_only",
+  "doh_provider": "mullvad",
+  "tailscale_state": "rekeying"
+}

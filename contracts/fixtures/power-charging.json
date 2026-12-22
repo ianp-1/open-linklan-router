@@ -1,0 +1,18 @@
+{
+  "enable_sc": true,
+  "sc_tuisoc": 80,
+  "sc_ibat_limit": 2000,
+  "battery_pct": 80,
+  "charging_state": "Capped",
+  "voltage_mv": 4185,
+  "current_ma": -2,
+  "charging_watts": 0.0,
+  "pdc_max_watts": 13.11,
+  "temp_c": 32.2,
+  "cycle_count": 7,
+  "health": "Good",
+  "charge_full_uah": 2946000,
+  "charge_full_design": 294000,
+  "charge_full_design_anomaly": true,
+  "design_ratio_pct": 1002.04
+}

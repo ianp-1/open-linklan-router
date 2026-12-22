@@ -1,0 +1,27 @@
+{
+  "config": {
+    "enabled": true,
+    "failover_on_dead_wan": true,
+    "failover_on_quota_pct": 95,
+    "failover_on_poor_rf": true,
+    "poor_rf_rsrp_dbm": -118.0,
+    "poor_rf_sinr_db": -3.0,
+    "poor_rf_dwell_s": 300,
+    "country_mcc_auto_switch": false,
+    "country_mcc_dwell_s": 600,
+    "roaming_guard_enabled": true,
+    "dwell_s": 1800,
+    "max_switches_per_hour": 2
+  },
+  "status": {
+    "active_slot": 1,
+    "active_profile_key": "p_demo_home01",
+    "serving_mcc": "310",
+    "switches_last_hour": 0,
+    "dwell_remaining_s": 0,
+    "last_switch_at": null,
+    "last_switch_reason": null,
+    "paused_by_esim_lock": false,
+    "self_heal_exhausted": false
+  }
+}

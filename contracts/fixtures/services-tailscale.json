@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "running": true,
+  "state": "running",
+  "tailnet_ip": "100.64.0.42",
+  "magic_dns_name": "la7-5g.tailnet.example.ts.net",
+  "exit_node_enabled": true,
+  "exit_node_id": "node_test_exit_01",
+  "advertise_routes": ["192.168.43.0/24"],
+  "ipv6_leak_protection": true,
+  "tether_offload_disabled": true,
+  "peers_online": 4,
+  "auth_url": null,
+  "login_server": null,
+  "tailnet_name": "tailnet.example.ts.net",
+  "peers": [
+    {"id":"node_test_exit_01","hostname":"home-exit-us","dns_name":"home-exit-us.tailnet.example.ts.net","tailscale_ip":"100.64.0.10","os":"linux","online":true,"active":true,"is_exit_node":true,"exit_node_option":true,"relay":"ord","tags":["tag:exit"]},
+    {"id":"node_test_exit_02","hostname":"tokyo-exit-jp","dns_name":"tokyo-exit-jp.tailnet.example.ts.net","tailscale_ip":"100.64.0.11","os":"linux","online":true,"active":false,"is_exit_node":false,"exit_node_option":true,"relay":"tok","tags":["tag:exit"]},
+    {"id":"node_workstation_01","hostname":"workstation-mac","dns_name":"workstation-mac.tailnet.example.ts.net","tailscale_ip":"100.64.100.21","os":"macOS","online":true,"active":true,"is_exit_node":false,"exit_node_option":false,"relay":"ord","tags":[]},
+    {"id":"node_phone_01","hostname":"field-iphone","dns_name":"field-iphone.tailnet.example.ts.net","tailscale_ip":"100.64.100.24","os":"iOS","online":true,"active":false,"is_exit_node":false,"exit_node_option":false,"relay":"ord","tags":[]},
+    {"id":"node_nas_01","hostname":"office-nas","dns_name":"office-nas.tailnet.example.ts.net","tailscale_ip":"100.64.0.35","os":"linux","online":false,"active":false,"is_exit_node":false,"exit_node_option":false,"relay":null,"tags":["tag:storage"]}
+  ]
+}

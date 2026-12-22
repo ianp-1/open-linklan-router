@@ -1,0 +1,160 @@
+name: iOS Simulator
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "apps/ios/**"
+      - "contracts/openapi.json"
+      - ".github/workflows/ios-sim.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/ios/**"
+      - "contracts/openapi.json"
+      - ".github/workflows/ios-sim.yml"
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      sim_udid:
+        description: "Optional Simulator UDID override (defaults to booted or first available iPhone simulator)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-sim-${{ github.workflow }}-${{ vars.IOS_SIM_UDID || 'default' }}-${{ github.event_name == 'pull_request' && github.ref || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ios-sim:
+    name: "iOS Simulator tests (macos-latest)"
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Xcode project and resolve Simulator UDID
+        id: sim
+        env:
+          INPUT_SIM_UDID: ${{ inputs.sim_udid }}
+          VAR_SIM_UDID: ${{ vars.IOS_SIM_UDID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          python3 --version
+          python3 apps/ios/scripts/gen_xcodeproj.py --check
+
+          OVERRIDE_UDID="${INPUT_SIM_UDID:-${VAR_SIM_UDID:-}}"
+          if [ -n "$OVERRIDE_UDID" ]; then
+            if [[ ! "$OVERRIDE_UDID" =~ ^[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}$ ]]; then
+              echo "::error::Invalid Simulator UDID format: ${OVERRIDE_UDID}" >&2
+              exit 2
+            fi
+            SIM_UDID="$OVERRIDE_UDID"
+          else
+            SIM_UDID="$(xcrun simctl list devices booted | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
+            if [ -z "$SIM_UDID" ]; then
+              SIM_UDID="$(xcrun simctl list devices available | grep -E 'iPhone 16( Pro)?' | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
+            fi
+            if [ -z "$SIM_UDID" ]; then
+              SIM_UDID="$(xcrun simctl list devices available | grep 'iPhone ' | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
+            fi
+          fi
+
+          if [ -z "$SIM_UDID" ]; then
+            echo "::error::No available iOS Simulator UDID found on runner." >&2
+            exit 1
+          fi
+
+          echo "Resolved Simulator UDID: ${SIM_UDID}"
+          printf 'udid=%s\n' "$SIM_UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Boot Simulator
+        env:
+          SIM_UDID: ${{ steps.sim.outputs.udid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
+
+      - name: Run xcodebuild test
+        env:
+          SIM_UDID: ${{ steps.sim.outputs.udid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DERIVED_DATA="${RUNNER_TEMP}/ios-sim-derived-data"
+          RESULTS_DIR="${RUNNER_TEMP}/ios-sim-results"
+          XCRESULT="${RESULTS_DIR}/OpenLinklanTests.xcresult"
+          mkdir -p "$DERIVED_DATA" "$RESULTS_DIR"
+          rm -rf "$XCRESULT"
+
+          xcodebuild test \
+            -project apps/ios/OpenLinklan.xcodeproj \
+            -scheme OpenLinklan \
+            -destination "platform=iOS Simulator,id=${SIM_UDID}" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -resultBundlePath "$XCRESULT" \
+            -parallel-testing-enabled NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "${RESULTS_DIR}/xcodebuild-test.log"
+
+      - name: Summarize test results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          RESULTS_DIR="${RUNNER_TEMP}/ios-sim-results"
+          XCRESULT="${RESULTS_DIR}/OpenLinklanTests.xcresult"
+          SUMMARY_JSON="${RESULTS_DIR}/test-summary.json"
+
+          if [ -d "$XCRESULT" ]; then
+            xcrun xcresulttool get test-results summary --path "$XCRESULT" > "$SUMMARY_JSON" 2>/dev/null || true
+          fi
+
+          if [ -s "$SUMMARY_JSON" ]; then
+            python3 - "$SUMMARY_JSON" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          passed = int(data.get("passedTests", 0))
+          failed = int(data.get("failedTests", 0))
+          skipped = int(data.get("skippedTests", 0))
+          total = data.get("totalTestCount", passed + failed + skipped)
+          print("### iOS Simulator Test Summary")
+          print()
+          print(f"- Result: **{data.get('result', 'unknown')}**")
+          print(f"- Passed: {passed} / {total}")
+          print(f"- Failed: {failed}")
+          print(f"- Skipped: {skipped}")
+          PY
+          elif [ -f "${RESULTS_DIR}/xcodebuild-test.log" ]; then
+            {
+              echo "### iOS Simulator Test Summary"
+              echo
+              grep -E "Executed [0-9]+ tests?|Test Suite .* (passed|failed)|TEST (SUCCEEDED|FAILED)" \
+                "${RESULTS_DIR}/xcodebuild-test.log" | tail -n 15 || true
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Simulator test results on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-sim-test-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ios-sim-results/
+          retention-days: 7
+          if-no-files-found: warn

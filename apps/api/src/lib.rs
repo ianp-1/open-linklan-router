@@ -1,0 +1,29 @@
+pub mod boot_stub_ipc;
+pub mod cache;
+pub mod clock;
+pub mod config;
+pub mod config_store;
+pub mod coverage;
+pub mod dns;
+pub mod error;
+pub mod esim;
+pub mod events;
+pub mod httpd;
+pub mod lifecycle;
+pub mod modem;
+pub mod net;
+pub mod net_plane;
+pub mod otel;
+pub mod plugins;
+pub mod redact;
+pub mod services;
+pub mod shim_exec;
+pub mod state;
+pub mod sysfs;
+pub mod telemetry_history;
+pub mod telemetry_log;
+pub mod types;
+pub mod updater;
+
+#[cfg(test)]
+pub(crate) mod test_support;

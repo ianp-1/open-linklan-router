@@ -1,0 +1,19 @@
+{
+  "active_slot": "a",
+  "trial_slot": null,
+  "channel": "stable",
+  "current_version": "1.0.0",
+  "current_build_seq": 42,
+  "slot_a_version": "1.0.0",
+  "slot_b_version": "0.9.4",
+  "pending_version": null,
+  "trial_active": false,
+  "trial_attempts": 0,
+  "trial_seconds_remaining": 0,
+  "trial_status": "idle",
+  "boot_stub_version": 1,
+  "min_boot_stub_version": 1,
+  "boot_stub_update_required": false,
+  "last_rollback_reason": null,
+  "progress": null
+}

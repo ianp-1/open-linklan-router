@@ -1,0 +1,9 @@
+{
+  "total_count": 3,
+  "blocked_count": 0,
+  "clients": [
+    {"id":"cli_usb_01","name":"Field-Workstation-USB","category":"laptop","connection":"usb-rndis","interface":"rndis0","ip":"192.168.42.129","mac_masked":"02:00:**:**:00:02","channel":null,"signal_dbm":null,"rx_mbps":null,"tx_mbps":null,"rx_bytes":124857600,"tx_bytes":38421000,"connected_s":5420,"blocked":false,"hostname":"Field-Workstation-USB","vendor":"Apple","model":"MacBook Pro","icon":"macbook","mac_randomized":true,"custom_name":false},
+    {"id":"cli_wifi_02","name":"Test-iPhone-18-Pro","category":"phone","connection":"wifi-5g","interface":"ap0","ip":"192.168.43.24","mac_masked":"02:00:**:**:00:03","channel":"149 (5 GHz)","signal_dbm":-52.0,"rx_mbps":86.4,"tx_mbps":21.2,"rx_bytes":452198400,"tx_bytes":94371840,"connected_s":3180,"blocked":false,"hostname":"iPhone","vendor":"Apple","model":"iPhone 18 Pro","icon":"iphone","mac_randomized":true,"custom_name":false},
+    {"id":"cli_wifi_03","name":"Test-Travel-Tablet","category":"tablet","connection":"wifi-5g","interface":"ap0","ip":"192.168.43.48","mac_masked":"02:00:**:**:00:04","channel":"149 (5 GHz)","signal_dbm":-64.0,"rx_mbps":14.2,"tx_mbps":3.1,"rx_bytes":62914560,"tx_bytes":11534336,"connected_s":1410,"blocked":false,"hostname":"iPad","vendor":"Apple","model":"iPad Pro","icon":"ipad","mac_randomized":true,"custom_name":false}
+  ]
+}

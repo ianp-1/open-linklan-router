@@ -1,0 +1,56 @@
+{
+  "total_unread": 1,
+  "threads": [
+    {
+      "thread_id": "thr_001",
+      "address": "+15550148820",
+      "last_message_at": "2026-12-17T09:41:05.310Z",
+      "unread_count": 1,
+      "latest_otp_code": "482910",
+      "messages": [
+        {
+          "id": "sms_101",
+          "thread_id": "thr_001",
+          "address": "+15550148820",
+          "body": "Your open-linklan travel verification code is 482910. Expires in 10 min.",
+          "direction": "inbound",
+          "slot": 1,
+          "subscription_id": 5,
+          "timestamp": "2026-12-17T09:41:05.310Z",
+          "unread": true,
+          "is_flash": false,
+          "otp_code": "482910",
+          "delivery_status": "received",
+          "segments": 1,
+          "encoding": "gsm7"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr_002",
+      "address": "+15550199001",
+      "last_message_at": "2026-12-17T09:12:40.005Z",
+      "unread_count": 0,
+      "latest_otp_code": null,
+      "messages": [
+        {"id":"sms_100","thread_id":"thr_002","address":"+15550199001","body":"BAL","direction":"outbound","slot":1,"subscription_id":5,"timestamp":"2026-12-17T09:12:35.200Z","unread":false,"is_flash":false,"otp_code":null,"delivery_status":"delivered","segments":1,"encoding":"gsm7"},
+        {
+          "id": "sms_102",
+          "thread_id": "thr_002",
+          "address": "+15550199001",
+          "body": "Data balance: 18.4 GB remaining on TestCarrier 5G.",
+          "direction": "inbound",
+          "slot": 1,
+          "subscription_id": 5,
+          "timestamp": "2026-12-17T09:12:40.005Z",
+          "unread": false,
+          "is_flash": false,
+          "otp_code": null,
+          "delivery_status": "received",
+          "segments": 1,
+          "encoding": "gsm7"
+        }
+      ]
+    }
+  ]
+}

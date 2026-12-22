@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="relayNodeGrad" x1="0" y1="246" x2="0" y2="778" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF6FF" />
+      <stop offset="100%" stop-color="#C2E3FF" />
+    </linearGradient>
+  </defs>
+  <circle cx="700" cy="324" r="78" fill="url(#relayNodeGrad)" />
+  <circle cx="324" cy="700" r="78" fill="url(#relayNodeGrad)" />
+</svg>

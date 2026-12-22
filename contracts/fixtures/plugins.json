@@ -1,0 +1,57 @@
+{
+  "plugins": [
+    {
+      "manifest": {
+        "id": "demo-dns",
+        "name": "Demo DNS Sidecar",
+        "version": "1.0.0",
+        "description": "Local loopback DNS filtering plugin example.",
+        "binary": "bin/demo-dns",
+        "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "args": ["--listen", "127.0.0.1:5355"],
+        "capabilities": ["dns", "ui_proxy"],
+        "ui_port": 8088,
+        "dns_port": 5355,
+        "max_rss_mb": 64,
+        "autostart": true,
+        "env": {
+          "LOG_LEVEL": "info"
+        },
+        "config_fields": [
+          {
+            "key": "mode",
+            "label": "Filter Mode",
+            "field_type": "select",
+            "default": "standard",
+            "required": true,
+            "description": "Filtering aggressiveness level.",
+            "options": ["standard", "strict"]
+          },
+          {
+            "key": "api_secret",
+            "label": "API Secret",
+            "field_type": "secret",
+            "default": null,
+            "required": false,
+            "description": "Optional upstream token (masked on read).",
+            "options": []
+          }
+        ]
+      },
+      "status": {
+        "id": "demo-dns",
+        "state": "running",
+        "pid": 4321,
+        "rss_bytes": 16777216,
+        "max_rss_mb": 64,
+        "over_rss_limit": false,
+        "restart_count": 0,
+        "backoff_secs": null,
+        "last_exit_code": null,
+        "last_error": null,
+        "started_at": "2026-12-19T12:00:00.000Z"
+      }
+    }
+  ],
+  "total_rss_bytes": 16777216
+}

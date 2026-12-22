@@ -1,0 +1,92 @@
+{
+  "mode": "auto_failover",
+  "priority": ["cellular", "ethernet", "wifi"],
+  "active_wan": "wifi",
+  "active_iface": "wlan0",
+  "failover_active": true,
+  "auto_join_saved_wifi": true,
+  "sources": {
+    "ethernet": {
+      "source": "ethernet",
+      "iface": "eth0",
+      "health": "link_down",
+      "enabled": true,
+      "link_up": false,
+      "ip": null,
+      "dns_count": 0,
+      "has_http_proxy": false,
+      "consecutive_fails": 0,
+      "last_probe_at": null,
+      "probe_rtt_ms": null
+    },
+    "wifi": {
+      "source": "wifi",
+      "iface": "wlan0",
+      "health": "healthy",
+      "enabled": true,
+      "link_up": true,
+      "ip": "198.51.100.24",
+      "dns_count": 1,
+      "has_http_proxy": false,
+      "consecutive_fails": 0,
+      "last_probe_at": "2026-12-17T09:44:18.500Z",
+      "probe_rtt_ms": 22
+    },
+    "cellular": {
+      "source": "cellular",
+      "iface": "ccmni0",
+      "health": "no_internet",
+      "enabled": true,
+      "link_up": true,
+      "ip": "203.0.113.10",
+      "dns_count": 2,
+      "has_http_proxy": true,
+      "consecutive_fails": 3,
+      "last_probe_at": "2026-12-17T09:44:17.200Z",
+      "probe_rtt_ms": null
+    }
+  },
+  "wifi": {
+    "radio_enabled": true,
+    "connected_ssid": "OpenLinklan_Hotel",
+    "band": "2.4ghz",
+    "freq_mhz": 2437,
+    "rssi_dbm": -58,
+    "link_speed_mbps": 286,
+    "score": 60,
+    "concurrency": "dbdc",
+    "ap_channel": 149,
+    "ap_drifted": false,
+    "mac_clone": null
+  },
+  "ethernet": {
+    "usb_role": "none",
+    "role": "wan",
+    "carrier": false,
+    "speed_mbps": null,
+    "duplex": null,
+    "rndis_up": false,
+    "quiet_ap": false,
+    "ip_config": {
+      "mode": "dhcp",
+      "ipv4_cidr": null,
+      "gateway": null,
+      "dns_servers": [],
+      "domains": null
+    },
+    "mac_clone": null
+  },
+  "captive_portal": {
+    "state": "clear",
+    "assist_remaining_s": 0,
+    "portal_url": null
+  },
+  "probe": {
+    "targets": ["1.1.1.1:443", "9.9.9.9:443"],
+    "interval_s": 15,
+    "timeout_ms": 3000,
+    "fail_threshold": 3,
+    "recover_threshold": 2
+  },
+  "updated_at": "2026-12-17T09:44:20.125Z"
+}

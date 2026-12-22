@@ -1,0 +1,89 @@
+name: Build and publish OpenLinklan iOS IPA (AltStore)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and upload IPA artifact only (skip AltStore publish)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - "apps/ios/**"
+      - "contracts/**"
+      - ".github/workflows/altstore-ipa.yml"
+      - ".github/workflows/altstore-pages.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-linklan-ios-ipa
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    outputs:
+      ipa_version: ${{ steps.package.outputs.ipa_version }}
+      ipa_build: ${{ steps.package.outputs.ipa_build }}
+      release_notes: ${{ steps.package.outputs.release_notes }}
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify packaging scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          python3 -m unittest apps/ios/scripts/test_altstore_scripts.py
+
+      - name: Build and package unsigned OpenLinklan IPA
+        id: package
+        env:
+          IPA_RUN_NUMBER: ${{ github.run_number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipa-artifacts"
+          IPA_RUN_NUMBER="$IPA_RUN_NUMBER" \
+            IPA_COMMIT_SHA="$(git rev-parse HEAD)" \
+            bash apps/ios/scripts/build-ipa.sh "$RUNNER_TEMP/ipa-artifacts"
+
+          unpack_dir="$(mktemp -d "$RUNNER_TEMP/openlinklan-plist.XXXXXX")"
+          trap 'rm -rf "$unpack_dir"' EXIT
+          unzip -q "$RUNNER_TEMP/ipa-artifacts/OpenLinklan-unsigned.ipa" "Payload/OpenLinklan.app/Info.plist" -d "$unpack_dir"
+          plist="$unpack_dir/Payload/OpenLinklan.app/Info.plist"
+          printf 'ipa_version=%s\nipa_build=%s\n' \
+            "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" \
+            "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")" >> "$GITHUB_OUTPUT"
+          notes="$(git log -1 --pretty=%s | tr '\r\n' ' ' | cut -c1-200)"
+          printf 'release_notes=%s\n' "$notes" >> "$GITHUB_OUTPUT"
+
+      - name: Upload unsigned IPA and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenLinklan-unsigned
+          path: ${{ runner.temp }}/ipa-artifacts/
+          if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: build
+    uses: ./.github/workflows/altstore-pages.yml
+    with:
+      artifact_name: OpenLinklan-unsigned
+      base_url: ${{ vars.ALTSTORE_BASE_URL || '' }}
+      release_notes: ${{ needs.build.outputs.release_notes }}
+      dry_run: ${{ inputs.dry_run == true }}
+    secrets:
+      ALTSTORE_GIT_TOKEN: ${{ secrets.ALTSTORE_GIT_TOKEN }}

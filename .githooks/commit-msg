@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+msg_file="${1:-}"
+if [ -z "$msg_file" ] || [ ! -f "$msg_file" ]; then
+  exit 0
+fi
+
+subject=$(awk '/^# -{8,} >8 -{8,}/{exit} /^#/{next} /^[[:space:]]*$/{next} {print; exit}' "$msg_file" | tr -d '\r')
+
+case "$subject" in
+  "Merge "*|"Revert \""*|"fixup! "*|"squash! "*|"amend! "*)
+    exit 0
+    ;;
+esac
+
+if ! printf '%s\n' "$subject" | grep -Eq '^(feat|fix|chore|docs|refactor|perf|test|ci|build|revert|style)(\([A-Za-z0-9._/-]+\))?!?: .+'; then
+  echo "commit-msg: subject must follow Conventional Commits (e.g. 'feat(api): add route' or 'fix: handle timeout')." >&2
+  echo "commit-msg: got: '$subject'" >&2
+  exit 1
+fi

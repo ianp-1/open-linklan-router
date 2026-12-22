@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-17T09:41:18.420Z",
+  "interfaces": [
+    {"interface":"ccmni1","role":"wan","rx_bytes":1845493760,"tx_bytes":314572800,"rx_packets":1482010,"tx_packets":742110,"rx_mbps":148.4,"tx_mbps":32.1},
+    {"interface":"ap0","role":"lan_wifi","rx_bytes":105906176,"tx_bytes":515112960,"rx_packets":294000,"tx_packets":621400,"rx_mbps":24.3,"tx_mbps":100.6},
+    {"interface":"rndis0","role":"lan_usb","rx_bytes":38421000,"tx_bytes":124857600,"rx_packets":92110,"tx_packets":184320,"rx_mbps":7.8,"tx_mbps":47.8},
+    {"interface":"tailscale0","role":"vpn","rx_bytes":94371840,"tx_bytes":41943040,"rx_packets":188200,"tx_packets":112400,"rx_mbps":19.2,"tx_mbps":6.4}
+  ],
+  "cellular_quota": {"daily_used_bytes": 2160066560, "daily_limit_bytes": 10737418240, "monthly_used_bytes": 34896609280, "monthly_limit_bytes": 107374182400, "billing_day": 1, "reset_at": "2027-01-01T00:00:00.000Z"}
+}

@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "rss_bytes": 6815744,
+  "fd_count": 34,
+  "uptime_s": 14820,
+  "active_slot": "a",
+  "version": "1.0.0",
+  "build_seq": 42,
+  "trial_active": false,
+  "trial_seconds_remaining": 0,
+  "rild_connected": true,
+  "last_panic_summary": null,
+  "last_rollback_reason": null,
+  "timestamp": "2026-12-17T09:41:18.420Z"
+}

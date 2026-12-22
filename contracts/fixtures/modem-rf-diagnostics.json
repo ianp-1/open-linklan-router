@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-20T12:00:00.000Z",
+  "network_mode": "5G NSA",
+  "primary_band": "B28",
+  "ca_summary": "B28 + n78",
+  "serving_pci": 101,
+  "serving_arfcn": 300,
+  "lte_anchor": {
+    "rsrp": -86.0,
+    "rsrq": -10.5,
+    "sinr": 5.75,
+    "rssi": -75.5,
+    "band": "B28"
+  },
+  "nr_leg": {
+    "rsrp": -99.5,
+    "rsrq": -14.25,
+    "sinr": 3.25,
+    "rssi": -85.25,
+    "band": "n78"
+  },
+  "ca_bandwidth_mhz": 30.0,
+  "ca_active": true,
+  "ca_carriers_mhz": [10.0, 20.0],
+  "ca_switch_enabled": true,
+  "lce_kbps": null,
+  "nr_restricted": false,
+  "endc_deactivated": false,
+  "rf_score": 56,
+  "rtt_ms": 28,
+  "thermal_throttle": {
+    "tx_backoff_lte_db": 0,
+    "tx_backoff_nr_db": 0,
+    "ca_throttled": false,
+    "scg_off": false,
+    "cooler_level_lte": 0,
+    "cooler_level_nr": 0,
+    "pa_throttled": false
+  },
+  "cells": [
+    {
+      "rat": "LTE",
+      "band": "B1",
+      "pci": 101,
+      "arfcn": 300,
+      "rsrp": -86.0,
+      "rsrq": -10.5,
+      "sinr": 5.75,
+      "serving": true
+    },
+    {
+      "rat": "LTE",
+      "band": "B7",
+      "pci": 102,
+      "arfcn": 3125,
+      "rsrp": -86.0,
+      "rsrq": -11.0,
+      "sinr": 5.0,
+      "serving": false
+    }
+  ]
+}

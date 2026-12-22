@@ -1,0 +1,47 @@
+# Intentional removals after v1.1.0 (24-segment carrier health strip removed across API, Web, and iOS).
+# Safe to clear once a post-v1.1.0 release tag is cut.
+GET /api/bootstrap removed the required property `history/bucket_seconds` from the response with the `200` status
+GET /api/bootstrap removed the required property `history/carrierUptimeSegments` from the response with the `200` status
+GET /api/events removed the required property `oneOf[#/components/schemas/SseTelemetryEvent]/data/carrier_uptime_segment` from the response with the `200` status
+GET /api/telemetry/history removed the required property `bucket_seconds` from the response with the `200` status
+GET /api/telemetry/history removed the required property `carrierUptimeSegments` from the response with the `200` status
+
+# Intentional SoftAP contract expansion after v1.1.0 (Open Wi-Fi + real SoftAP radio controls).
+GET /api/wifi/softap the `passphrase` response property's minLength was unset from `8` for the response status `200`
+PUT /api/wifi/softap the `passphrase` response property's minLength was unset from `8` for the response status `200`
+GET /api/wifi/softap added the required property `ap_isolate` to the response with the `200` status
+GET /api/wifi/softap added the required property `auto_shutdown_minutes` to the response with the `200` status
+GET /api/wifi/softap added the required property `channel_width` to the response with the `200` status
+GET /api/wifi/softap added the required property `country_code` to the response with the `200` status
+GET /api/wifi/softap added the required property `hw_mode` to the response with the `200` status
+GET /api/wifi/softap added the required property `tx_power` to the response with the `200` status
+GET /api/wifi/softap added the required property `tx_power_dbm` to the response with the `200` status
+GET /api/wifi/softap added the required property `tx_power_supported` to the response with the `200` status
+PUT /api/wifi/softap added the required property `ap_isolate` to the response with the `200` status
+PUT /api/wifi/softap added the required property `auto_shutdown_minutes` to the response with the `200` status
+PUT /api/wifi/softap added the required property `channel_width` to the response with the `200` status
+PUT /api/wifi/softap added the required property `country_code` to the response with the `200` status
+PUT /api/wifi/softap added the required property `hw_mode` to the response with the `200` status
+PUT /api/wifi/softap added the required property `tx_power` to the response with the `200` status
+PUT /api/wifi/softap added the required property `tx_power_dbm` to the response with the `200` status
+PUT /api/wifi/softap added the required property `tx_power_supported` to the response with the `200` status
+
+# Intentional Desk Battery Care range expansion (Desk 50% preset lowers sc_tuisoc minimum from 60 to 50).
+GET /api/bootstrap the `charging/sc_tuisoc` response property's min was decreased from `60.00` to `50.00` for the response status `200`
+GET /api/bootstrap the `status/sc_tuisoc` response property's min was decreased from `60.00` to `50.00` for the response status `200`
+GET /api/power/charging the `sc_tuisoc` response property's min was decreased from `60.00` to `50.00` for the response status `200`
+PUT /api/power/charging the `sc_tuisoc` response property's min was decreased from `60.00` to `50.00` for the response status `200`
+GET /api/status the `sc_tuisoc` response property's min was decreased from `60.00` to `50.00` for the response status `200`
+
+# Intentional Wave 3 24h RF history expansion (?window=24h returns up to 288 5-min samples).
+GET /api/bootstrap the `history/samples` response property's maxItems was increased from `120` to `288` for the response status `200`
+GET /api/telemetry/history the `samples` response property's maxItems was increased from `120` to `288` for the response status `200`
+
+# Intentional removal of legacy Travel Scenes after v1.3.1 (replaced across Web, iOS, LCD, CLI, and API by Backup & Restore Profiles).
+GET /api/automation/scenes API path removed without deprecation
+PUT /api/automation/scenes API path removed without deprecation
+POST /api/automation/scenes/{id}/activate API path removed without deprecation
+PUT /api/controls removed the enum value `cycle_travel_scene` of the request property `bindings/anyOf[#/components/schemas/ControlBindings]/chord_long` (shared schema: `ControlAction`, also at `bindings/anyOf[#/components/schemas/ControlBindings]/chord_short`, `bindings/anyOf[#/components/schemas/ControlBindings]/power_double` and 5 more)
+PUT /api/controls removed the enum value `travel_shortcuts` of the request property `preset/anyOf[#/components/schemas/ControlsPreset]`
+PUT /api/services/scheduler removed the enum value `activate_scene` of the request property `rules/items/action`
+PUT /api/services/scheduler removed the request property `rules/items/scene_id`

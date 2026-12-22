@@ -1,0 +1,22 @@
+{
+  "backends": [
+    {
+      "id": "wireguard",
+      "kind": "wireguard",
+      "running": true,
+      "connected": true,
+      "tunnel_iface": "wg0",
+      "bypass_pref": 5241,
+      "bypass_fwmark": "0x81000/0xff0000",
+      "endpoint": "198.51.100.10:51820",
+      "last_error": null
+    }
+  ],
+  "client_routes": [
+    {
+      "ip": "192.168.43.20",
+      "table": "5241",
+      "pref": 5300
+    }
+  ]
+}

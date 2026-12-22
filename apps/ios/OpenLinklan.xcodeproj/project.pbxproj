@@ -1,0 +1,302 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		0615D025392F23280F9695E6 = {isa = PBXBuildFile; fileRef = 7FCBF029778C9CABBA2F7A39; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F3D0EBA95AA9964D65E213D3 = {isa = PBXBuildFile; fileRef = 63B129C9698081A955A9419E; };
+		9A83AF936F99A774CE618EE7 = {isa = PBXBuildFile; fileRef = 63B129C9698081A955A9419E; };
+		54A3C8F9911BB5D3DC050E9B = {isa = PBXContainerItemProxy; containerPortal = 3C78D6BAABBF44BE437D93FB; proxyType = 1; remoteGlobalIDString = 4B9B4EACE7BB6767586B1240; remoteInfo = OpenLinklanWidgets; };
+		C33F75385C1100D21D008171 = {isa = PBXContainerItemProxy; containerPortal = 3C78D6BAABBF44BE437D93FB; proxyType = 1; remoteGlobalIDString = C84B8951FE03AF65FE834E5A; remoteInfo = OpenLinklan; };
+		105C85A6BE118FB7000C83D7 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (0615D025392F23280F9695E6,); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		63B129C9698081A955A9419E = {isa = PBXFileReference; lastKnownFileType = folder; name = fixtures; path = ../../contracts/fixtures; sourceTree = "<group>"; };
+		430674EA4BE4155963BB4A46 /* OpenLinklan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenLinklan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FCBF029778C9CABBA2F7A39 /* OpenLinklanWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OpenLinklanWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D37FC42A15A677771313523E /* OpenLinklanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenLinklanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D383986FD4885C0A8374D549 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("App-Info.plist",); target = C84B8951FE03AF65FE834E5A; };
+		32D407A7D2AA9CF01425ADA3 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("Widgets-Info.plist",); target = 4B9B4EACE7BB6767586B1240; };
+		FEC7C0A575A4007CF17C0FB0 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (D383986FD4885C0A8374D549,);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A4BE91E4706B2E1A1D6A024F /* Core */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3C3021C02A9EE70FF5C5E063 /* Features */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			path = Features;
+			sourceTree = "<group>";
+		};
+		8DDA092DA13463B90F5C8B38 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B0C111FF34E0C102C96A3FFF /* Widgets */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (32D407A7D2AA9CF01425ADA3,);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		7425CBB56E1D8B6A432DAB97 /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		8DF395386E6C822F93CEAAD5 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6666ED525628BFD0B04D1443 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E42397D84029D081941638C7 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A13BCE05994F1462C8FFDEA2 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				F3D0EBA95AA9964D65E213D3 /* fixtures in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+		E06E409D4C37CF4D553E5098 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C79B4BBBACE342BD280EA606 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				9A83AF936F99A774CE618EE7 /* fixtures in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+		D34E888C9E02C442BD1C86BF = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		02D7E9203ADC4DAAC0EDC02C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		716BEDB86D81D47C5D51C7E8 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		4A5C3A0CE78E8680AEE3DDEF = {isa = PBXGroup; children = (FEC7C0A575A4007CF17C0FB0, A4BE91E4706B2E1A1D6A024F, 3C3021C02A9EE70FF5C5E063, 8DDA092DA13463B90F5C8B38, B0C111FF34E0C102C96A3FFF, 7425CBB56E1D8B6A432DAB97, 63B129C9698081A955A9419E, 7DC95F9BBE5E79A44BD62F9D); sourceTree = "<group>"; };
+		7DC95F9BBE5E79A44BD62F9D = {isa = PBXGroup; children = (430674EA4BE4155963BB4A46, 7FCBF029778C9CABBA2F7A39, D37FC42A15A677771313523E); name = Products; sourceTree = "<group>"; };
+		C84B8951FE03AF65FE834E5A /* OpenLinklan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E2383AB2D1C5F4FEB9ECB24;
+			buildPhases = (
+				D34E888C9E02C442BD1C86BF,
+				8DF395386E6C822F93CEAAD5,
+				A13BCE05994F1462C8FFDEA2,
+				105C85A6BE118FB7000C83D7,
+			);
+			buildRules = ();
+			dependencies = (
+				0EAC31C177843E42B77A9D78,
+			);
+			fileSystemSynchronizedGroups = (
+				FEC7C0A575A4007CF17C0FB0 /* App */,
+				A4BE91E4706B2E1A1D6A024F /* Core */,
+				3C3021C02A9EE70FF5C5E063 /* Features */,
+				8DDA092DA13463B90F5C8B38 /* Shared */,
+			);
+			name = OpenLinklan;
+			productName = OpenLinklan;
+			productReference = 430674EA4BE4155963BB4A46;
+			productType = "com.apple.product-type.application";
+		};
+		4B9B4EACE7BB6767586B1240 /* OpenLinklanWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 27C2DA0958B9B0C89B843813;
+			buildPhases = (
+				02D7E9203ADC4DAAC0EDC02C,
+				6666ED525628BFD0B04D1443,
+				E06E409D4C37CF4D553E5098,
+			);
+			buildRules = ();
+			dependencies = (
+
+			);
+			fileSystemSynchronizedGroups = (
+				B0C111FF34E0C102C96A3FFF /* Widgets */,
+				8DDA092DA13463B90F5C8B38 /* Shared */,
+			);
+			name = OpenLinklanWidgets;
+			productName = OpenLinklanWidgets;
+			productReference = 7FCBF029778C9CABBA2F7A39;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EBDDB43AFC69BD35BE886A4B /* OpenLinklanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D9CE73446C1ACAA8B06950C;
+			buildPhases = (
+				716BEDB86D81D47C5D51C7E8,
+				E42397D84029D081941638C7,
+				C79B4BBBACE342BD280EA606,
+			);
+			buildRules = ();
+			dependencies = (
+				0226AD5D91C9D2FFF8C1A93A,
+			);
+			fileSystemSynchronizedGroups = (
+				7425CBB56E1D8B6A432DAB97 /* Tests */,
+			);
+			name = OpenLinklanTests;
+			productName = OpenLinklanTests;
+			productReference = D37FC42A15A677771313523E;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3C78D6BAABBF44BE437D93FB = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; TargetAttributes = {C84B8951FE03AF65FE834E5A = {CreatedOnToolsVersion = 27.0; }; 4B9B4EACE7BB6767586B1240 = {CreatedOnToolsVersion = 27.0; }; EBDDB43AFC69BD35BE886A4B = {CreatedOnToolsVersion = 27.0; TestTargetID = C84B8951FE03AF65FE834E5A; }; }; };
+			buildConfigurationList = D5F971279AE0E5AECAB8CC77;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 4A5C3A0CE78E8680AEE3DDEF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7DC95F9BBE5E79A44BD62F9D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (C84B8951FE03AF65FE834E5A, 4B9B4EACE7BB6767586B1240, EBDDB43AFC69BD35BE886A4B);
+		};
+		0EAC31C177843E42B77A9D78 = {isa = PBXTargetDependency; target = 4B9B4EACE7BB6767586B1240; targetProxy = 54A3C8F9911BB5D3DC050E9B; };
+		0226AD5D91C9D2FFF8C1A93A = {isa = PBXTargetDependency; target = C84B8951FE03AF65FE834E5A; targetProxy = C33F75385C1100D21D008171; };
+		A29570F91BBBAA2D7B43A3FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Config/OpenLinklan.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "App/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AD1916BF8FEFDCD3112C293E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Config/OpenLinklan.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "App/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C3AA28AA2ADDC68880B4E913 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widgets/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6D07E5788D8E5D929A010D9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widgets/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3A1D7EC7051EF1D8CECAD17D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OpenLinklan.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OpenLinklan";
+			};
+			name = Debug;
+		};
+		36B97E962F55516C75865441 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.openlinklan.ios.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OpenLinklan.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OpenLinklan";
+			};
+			name = Release;
+		};
+		2172DF446AEBEC113CEA0861 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "27.0";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = "1.4.0"; /* x-release-please-version */
+				MTL_ENABLE_DEBUG_INFO = "INCLUDE_SOURCE";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = "6.0";
+			};
+			name = Debug;
+		};
+		CE8E00CEE9A287464B9640D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "27.0";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = "1.4.0"; /* x-release-please-version */
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = "6.0";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2E2383AB2D1C5F4FEB9ECB24 = {isa = XCConfigurationList; buildConfigurations = (A29570F91BBBAA2D7B43A3FC, AD1916BF8FEFDCD3112C293E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		27C2DA0958B9B0C89B843813 = {isa = XCConfigurationList; buildConfigurations = (C3AA28AA2ADDC68880B4E913, 6D07E5788D8E5D929A010D9F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		8D9CE73446C1ACAA8B06950C = {isa = XCConfigurationList; buildConfigurations = (3A1D7EC7051EF1D8CECAD17D, 36B97E962F55516C75865441); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D5F971279AE0E5AECAB8CC77 = {isa = XCConfigurationList; buildConfigurations = (2172DF446AEBEC113CEA0861, CE8E00CEE9A287464B9640D9); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 3C78D6BAABBF44BE437D93FB;
+}

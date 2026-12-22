@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits",
+    ":dependencyDashboard"
+  ],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "dependencyDashboardApproval": false,
+  "prCreation": "immediate",
+  "timezone": "UTC",
+  "schedule": [
+    "on monday"
+  ],
+  "separateMajorMinor": false,
+  "separateMultipleMajor": false,
+  "separateMultipleMinor": false,
+  "separateMinorPatch": false,
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 2,
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "*"
+      ],
+      "groupName": "all dependencies",
+      "groupSlug": "all",
+      "dependencyDashboardApproval": false
+    },
+    {
+      "matchManagers": [
+        "npm",
+        "bun"
+      ],
+      "minimumReleaseAge": "3 days"
+    }
+  ]
+}

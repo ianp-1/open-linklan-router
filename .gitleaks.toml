@@ -1,0 +1,4 @@
+[extend]
+useDefault = true
+
+# Add exact path/regex allowlists here only for verified synthetic test fixtures.

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.der binary
+*.ico binary
+contracts/fixtures/sse/*.txt text eol=lf
+*.sh text eol=lf
+*.svg text eol=lf
+apps/ios/App/AppIcon.icon/icon.json text eol=lf
+apps/web/public/manifest.webmanifest text eol=lf
+scripts/generate-brand-icons.mjs text eol=lf

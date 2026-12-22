@@ -1,0 +1,13 @@
+{
+  "vapid_public_key": "BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8",
+  "subscriptions": [
+    {
+      "id": "wp_0123456789ab",
+      "label": "Travel Browser",
+      "endpoint_host": "push.example.invalid",
+      "created_at": "2026-12-17T09:40:00.000Z",
+      "last_success_at": "2026-12-17T09:43:05.310Z",
+      "last_error": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check Release Please activation
+        id: check
+        env:
+          HAS_PAT: ${{ secrets.RELEASE_PLEASE_TOKEN != '' }}
+          ALLOW_GH_TOKEN: ${{ vars.RELEASE_PLEASE_ALLOW_GITHUB_TOKEN == 'true' }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$HAS_PAT" == "true" || "$ALLOW_GH_TOKEN" == "true" || "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping Release Please: add repo secret RELEASE_PLEASE_TOKEN (recommended so tags trigger release.yml) or enable org Actions PR creation and set repo var RELEASE_PLEASE_ALLOW_GITHUB_TOKEN=true."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run release-please
+        if: steps.check.outputs.ready == 'true'
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

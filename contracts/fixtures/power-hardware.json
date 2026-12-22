@@ -1,0 +1,88 @@
+{
+  "adc": {
+    "available": true,
+    "vbus_mv": 5050,
+    "vsys_mv": 4200,
+    "vbat_mv": 4185,
+    "ibus_ma": 720,
+    "ibat_ma": 0,
+    "vbus_watts": 3.636,
+    "battery_watts": 0.0,
+    "router_watts": 3.636,
+    "temp_jc_c": 36.2
+  },
+  "usb_pd": {
+    "available": true,
+    "pe_ready": true,
+    "power_role": "sink",
+    "data_role": "device",
+    "mode": "ufp",
+    "aicr_ma": 2000,
+    "remote_src_pdos": [
+      {
+        "index": 0,
+        "pdo_type": "fixed",
+        "min_mv": 5000,
+        "max_mv": 5000,
+        "max_ma": 3000,
+        "max_watts": 15.0
+      },
+      {
+        "index": 1,
+        "pdo_type": "fixed",
+        "min_mv": 9000,
+        "max_mv": 9000,
+        "max_ma": 2000,
+        "max_watts": 18.0
+      }
+    ],
+    "local_pdos": [
+      {
+        "index": 0,
+        "pdo_type": "fixed",
+        "min_mv": 5000,
+        "max_mv": 5000,
+        "max_ma": 3000,
+        "max_watts": 15.0
+      }
+    ],
+    "max_remote_src_ma": 3000,
+    "max_remote_src_watts": 18.0,
+    "underpowered_hub": false,
+    "underpowered_hub_reason": null
+  },
+  "usb_inventory": {
+    "devices": [
+      {
+        "bus_path": "usb1",
+        "vendor_id": "1d6b",
+        "product_id": "0002",
+        "product": "xHCI Host Controller",
+        "manufacturer": "Linux",
+        "speed_mbps": "480",
+        "device_class": "09",
+        "max_power_ma": 0,
+        "driver": "hub",
+        "drivers": ["hub", "usb"],
+        "is_hub": true,
+        "is_root_hub": true
+      },
+      {
+        "bus_path": "1-1",
+        "vendor_id": "0bda",
+        "product_id": "8153",
+        "product": "USB 10/100/1000 LAN",
+        "manufacturer": "Realtek",
+        "speed_mbps": "5000",
+        "device_class": "00",
+        "max_power_ma": 288,
+        "driver": "r8152",
+        "drivers": ["r8152", "usb"],
+        "is_hub": false,
+        "is_root_hub": false
+      }
+    ],
+    "external_device_count": 1,
+    "hub_count": 1
+  }
+}

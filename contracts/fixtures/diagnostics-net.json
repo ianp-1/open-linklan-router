@@ -1,0 +1,63 @@
+{
+  "net_plane": {
+    "ipv4_wan_table": "ccmni0",
+    "ipv6_wan_table": null,
+    "offload_disabled": true,
+    "offload_owners": ["wireguard"],
+    "v6_leak_owners": ["wireguard"],
+    "lan_interfaces": ["ap0", "rndis0"],
+    "registered_vpns": [
+      {
+        "owner": "wireguard",
+        "pref": 5241,
+        "fwmark": "0x81000/0xff0000",
+        "tunnel_iface": "wg0"
+      }
+    ],
+    "client_routes": [
+      {
+        "ip": "192.168.43.20",
+        "table": "5241",
+        "pref": 5300
+      }
+    ],
+    "chain_counters": [
+      "Chain LINKLAN_NAT (1 references)"
+    ]
+  },
+  "dns": {
+    "desired_owner": {
+      "kind": "doh",
+      "port": 5353
+    },
+    "effective_owner": {
+      "kind": "doh",
+      "port": 5353
+    },
+    "captive_bypass": false,
+    "lan_interfaces": ["ap0", "rndis0"]
+  },
+  "recent_commands": [
+    {
+      "timestamp": "2026-12-19T12:00:05.120Z",
+      "tool": "ip",
+      "args_redacted": "-4 rule show",
+      "exit_code": 0,
+      "duration_ms": 14
+    }
+  ],
+  "plugins": [
+    {
+      "id": "demo-dns",
+      "name": "Demo DNS Sidecar",
+      "version": "1.0.0",
+      "capabilities": ["dns", "ui_proxy"],
+      "state": "running",
+      "ui_enabled": true,
+      "ui_port": 8088,
+      "autostart": true,
+      "over_rss_limit": false
+    }
+  ],
+  "timestamp": "2026-12-19T12:00:10.250Z"
+}

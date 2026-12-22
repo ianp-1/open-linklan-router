@@ -1,0 +1,8 @@
+{
+  "scanned_at": "2026-12-17T09:40:55.120Z",
+  "networks": [
+    {"status":"current","operator_long":"TestCarrier 5G","operator_short":"Test5G","mcc_mnc":"00101","rat":"5G_NR"},
+    {"status":"available","operator_long":"TestRoam LTE","operator_short":"TestLTE","mcc_mnc":"00102","rat":"LTE"},
+    {"status":"forbidden","operator_long":"TestDenied Net","operator_short":"Denied","mcc_mnc":"00103","rat":"LTE"}
+  ]
+}

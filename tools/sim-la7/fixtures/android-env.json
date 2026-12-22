@@ -1,0 +1,13 @@
+{
+  "key_packages": [
+    "cn.kte.mifi",
+    "com.kte.testmode",
+    "com.linksfield.android.euicc",
+    "com.jintaiyi.update",
+    "com.android.se",
+    "com.android.providers.telephony",
+    "com.android.phone",
+    "com.android.networkstack.tethering",
+    "com.mediatek.atci.service"
+  ]
+}

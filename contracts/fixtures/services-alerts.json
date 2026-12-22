@@ -1,0 +1,32 @@
+{
+  "config": {
+    "enabled": true,
+    "cooldown_s": 300,
+    "low_battery_pct": 15,
+    "quota_warn_pct": 80,
+    "enabled_events": [
+      "wan_failover",
+      "sim_auto_switch",
+      "quota_warn",
+      "quota_cap",
+      "thermal_throttle",
+      "low_battery",
+      "captive_portal",
+      "unknown_client"
+    ],
+    "sinks": ["ntfy", "webhook"]
+  },
+  "recent_alerts": [
+    {
+      "id": "alert-0001",
+      "kind": "wan_failover",
+      "severity": "warn",
+      "title": "WAN Failover",
+      "message": "Active WAN switched to cellular due to Wi-Fi congestion",
+      "timestamp": "2026-12-20T09:12:00.000Z",
+      "dispatched_sinks": ["ntfy"],
+      "queued_retries": 0
+    }
+  ],
+  "retry_queue_depth": 0
+}

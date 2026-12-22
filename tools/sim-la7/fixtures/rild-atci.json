@@ -1,0 +1,243 @@
+{
+  "$schema_note": "Sanitized Phase 0 reference fixture for tools/sim-la7 fake-rild & virtual-euicc.",
+  "socket_path": "/dev/socket/rild-atci",
+  "framing": {
+    "request": "4-byte big-endian uint32 length (1..=8192 enforced by RilAtciClient::processCommands) + raw ASCII 'AT...\\r'",
+    "max_frame_bytes": 8192,
+    "response": "Unframed raw ASCII via libmtk-ril.so sendto() in RilAtciClient::requestComplete and handleUnsolicited; terminates with '\\r\\nOK\\r\\n' or '\\r\\n+CME ERROR: <n>\\r\\n'.",
+    "error_fallback": "RilAtciClient::requestComplete returns '\\r\\nERROR\\r\\n' when RIL response data is null or empty.",
+    "error_behavior": "Unknown AT command returns '\\r\\n+CME ERROR: 100\\r\\n' and keeps SOCK_STREAM open for subsequent commands.",
+    "sim_slot_property": "persist.vendor.service.atci.sim (accepted unsigned integers 0..=3, default '0')",
+    "atci_urc_enable_prop": "persist.vendor.service.atci_urc.enable",
+    "special_commands": [
+      "AT%EURC=0",
+      "AT%EURC=1",
+      "ATV0",
+      "ATV1"
+    ],
+    "active_slot_index": 1
+  },
+  "slot_0_empty": {
+    "property_value": "0",
+    "telephony_sub_id": -1,
+    "commands": {
+      "AT": "\r\nOK\r\n",
+      "AT+INVALID?": "\r\n+CME ERROR: 100\r\n",
+      "AT+CFUN?": "\r\n+CFUN: 4\r\n\r\nOK\r\n",
+      "AT+CPIN?": "\r\n+CME ERROR: 10\r\n",
+      "AT+ICCID": "\r\n+CME ERROR: 10\r\n",
+      "AT+ICCID?": "\r\n+CME ERROR: 10\r\n",
+      "AT+ESIMS": "\r\n+ESIMS: 0,0\r\n\r\nOK\r\n",
+      "AT+ESIMPOWER?": "\r\n+ESIMPOWER: 1\r\n\r\nOK\r\n",
+      "AT+ECSQ": "\r\n+ECSQ: 0,0,0,0,0,0,0,0,0,0\r\n\r\nOK\r\n",
+      "AT+ECELL": "\r\n+ECELL: 0\r\n\r\nOK\r\n",
+      "AT+CESQ": "\r\n+CESQ: 99,99,255,255,255,255\r\n\r\nOK\r\n",
+      "AT+EGREG?": "\r\n+EGREG: 3,0\r\n\r\nOK\r\n",
+      "AT+C5GREG?": "\r\n+C5GREG: 0\r\n\r\nOK\r\n",
+      "AT+ECAINFO?": "\r\n+ECAINFO: 0,0,0,0,0,0\r\n\r\nOK\r\n",
+      "AT+ECASW?": "\r\n+ECASW: 1\r\n\r\nOK\r\n",
+      "AT+ELCE?": "\r\n+ELCE: 0\r\n\r\nOK\r\n",
+      "AT+EGMC=0,\"endc_deactivation\"": "\r\n+EGMC: \"endc_deactivation\",0,0\r\n\r\nOK\r\n",
+      "AT+CCHO=\"A0000005591010FFFFFFFF8900000100\"": "\r\n+CME ERROR: 10\r\n"
+    }
+  },
+  "slot_1_active_sanitized": {
+    "property_value": "1",
+    "telephony_sub_id": 5,
+    "commands": {
+      "AT": "\r\nOK\r\n",
+      "AT+INVALID?": "\r\n+CME ERROR: 100\r\n",
+      "AT+CFUN?": "\r\n+CFUN: 1\r\n\r\nOK\r\n",
+      "AT+CPIN?": "\r\n+CPIN: READY\r\n\r\nOK\r\n",
+      "AT+ICCID": "\r\n+ICCID: 8901000000000000000F\r\n\r\nOK\r\n",
+      "AT+ICCID?": "\r\n+ICCID: 8901000000000000000F\r\n\r\nOK\r\n",
+      "AT+ESIMS": "\r\n+ESIMS: 1,2\r\n\r\nOK\r\n",
+      "AT+ESIMPOWER?": "\r\n+ESIMPOWER: 1\r\n\r\nOK\r\n",
+      "AT+ESIMMAP?": "\r\n+ESIMMAP: 1\r\n\r\nOK\r\n",
+      "AT+ECGLA=?": "\r\n+ECGLA: 0\r\n\r\nOK\r\n",
+      "AT+CIMI": "\r\n001010000000001\r\n\r\nOK\r\n",
+      "AT+COPS?": "\r\n+COPS: 0,2,\"00101\",13\r\n\r\nOK\r\n",
+      "AT+CSQ": "\r\n+CSQ: 22,99\r\n\r\nOK\r\n",
+      "AT+CESQ": "\r\n+CESQ: 99,99,255,255,19,55,58,57,53\r\n\r\nOK\r\n",
+      "AT+ECSQ": "\r\n+ECSQ: 19,55,-302,1,1,-42,-344,4096,23,28\r\n+ECSQ: 58,57,-341,1,1,-57,-398,32768,13,78,32767,32767,32767\r\n+ECSQ: 0,0,0,0,0,0,0,256,0,0\r\n+ECSQ: 0,0,0,0,0,0,0,512,0,0\r\n\r\nOK\r\n",
+      "AT+ECELL": "\r\n+ECELL: 3,4,\"00000101\",\"0001\",001,01,101,15,54,-344,-42,4,23,,0,300,4,-1,-1,-1,-1,102,0,55,-344,-44,0,20,,0,3125,4,-1,-1,-1,-1,103,0,50,-368,-54,0,8,,0,1500\r\n\r\nOK\r\n",
+      "AT+ECAINFO?": "\r\n+ECAINFO: 0,100,200,0,0,0\r\n\r\nOK\r\n",
+      "AT+ECASW?": "\r\n+ECASW: 1\r\n\r\nOK\r\n",
+      "AT+ELCE?": "\r\n+ELCE: 0\r\n\r\nOK\r\n",
+      "AT+EGMC=0,\"endc_deactivation\"": "\r\n+EGMC: \"endc_deactivation\",0,0\r\n\r\nOK\r\n",
+      "AT+EGREG?": "\r\n+EGREG: 3,1,\"0001\",\"00000101\",8192,0,0,0,0,0\r\n\r\nOK\r\n",
+      "AT+C5GREG?": "\r\n+C5GREG: 0\r\n\r\nOK\r\n",
+      "AT+E5GOPT?": "\r\n+E5GOPT: 7\r\n\r\nOK\r\n",
+      "AT+CGDCONT?": "\r\n+CGDCONT: 0,\"IPV4V6\",\"internet\",\"\",0,0,0,2,0,0,,0,1,0\r\n+CGDCONT: 1,\"IPV4V6\",\"ims\",\"\",0,0,0,1,0,0,,0,0,0\r\n\r\nOK\r\n",
+      "AT+CGCONTRDP": "\r\n+CGCONTRDP: 0,0,\"internet\",\"203.0.113.10\",\"\",\"198.51.100.1\",\"198.51.100.2\"\r\n+CGCONTRDP: 1,0,\"ims\",\"203.0.113.11.32.1.13.184.0.0.0.0.0.0.0.1\",\"\",\"\",\"\"\r\n\r\nOK\r\n",
+      "AT+EMMCHLCK?": "\r\n+EMMCHLCK: 0\r\n\r\nOK\r\n",
+      "AT+EPBSE?": "\r\n+EPBSE: 2,145,2282225877,1952,0,0,0,0,0,0\r\n\r\nOK\r\n",
+      "AT+EPBSE=?": "\r\n+EPBSE: (2,145,-2012741419,1952,0,0,0,0),(0-255),(0-65535),(0-4294967295),(0-4294967295)\r\n\r\nOK\r\n",
+      "AT+EPBSEH?": "\r\n+EPBSEH: \"00000002\",\"00000091\",\"880800D5000007A0\",\"080800D5000001A000003000\",\"080000D50000008000003000\"\r\n\r\nOK\r\n",
+      "AT+EPBSEH=?": "\r\n+EPBSEH: \"00000002\",\"00000091\",\"880800D5000007A0\",\"080800D5000001A000003000\"\r\n\r\nOK\r\n",
+      "AT+ECBANDCFG?": "\r\n+ECBANDCFG:0x1,0x1,\r\n\r\nOK\r\n"
+    }
+  },
+  "euicc_isdr_probe_sanitized": {
+    "aid": "A0000005591010FFFFFFFF8900000100",
+    "open_channel": {
+      "cmd": "AT+CCHO=\"A0000005591010FFFFFFFF8900000100\"",
+      "raw_response": "\r\n1\r\nOK\r\n",
+      "quirk": "Returns bare channel integer without '+CCHO:' prefix"
+    },
+    "get_euicc_info1_sw61_get_response": {
+      "step1_cmd": "AT+CGLA=1,16,\"80E2910003BF2000\"",
+      "step1_raw": "\r\n+CGLA: 4,\"6126\"\r\n\r\nOK\r\n",
+      "step2_standard_00c0_cmd": "AT+CGLA=1,10,\"00C0000026\"",
+      "step2_standard_00c0_raw": "\r\n+CGLA: 80,\"BF202382020100A90C040A00000000000000000000AA0C040A000000000000000000009000\"\r\n\r\nOK\r\n",
+      "quirk_80c0_fails": {
+        "cmd": "AT+CGLA=1,10,\"80C0000000\"",
+        "raw": "\r\n+CGLA: 4,\"6982\"\r\n\r\nOK\r\n"
+      }
+    },
+    "get_eid": {
+      "step1_cmd": "AT+CGLA=1,20,\"80E2910005BF3E025C00\"",
+      "step1_raw": "\r\n+CGLA: 4,\"6115\"\r\n\r\nOK\r\n",
+      "step2_cmd": "AT+CGLA=1,10,\"00C0000015\"",
+      "step2_raw": "\r\n+CGLA: 46,\"BF3E125A10890490320000000000000000000090129000\"\r\n\r\nOK\r\n"
+    },
+    "close_channel": {
+      "first_close": {
+        "cmd": "AT+CCHC=1",
+        "raw": "\r\nOK\r\n"
+      },
+      "already_closed": {
+        "cmd": "AT+CCHC=1",
+        "raw": "\r\n+CME ERROR: 100\r\n"
+      }
+    }
+  },
+  "band_select_encoding": {
+    "source": "cn.kte.mifi.band.BandSelect / BandModeContent",
+    "epbseh_set_format": "AT+EPBSEH=\"<gsm_8hex>\",\"<umts_8hex>\",\"<lte_fdd_96_3x8hex>\",\"<nr_96_3x8hex>\"",
+    "epbseh_hex_case": "case-insensitive; OEM BandSelect.setBandModeNR formats words with '%08x' (lowercase)",
+    "epbseh_read_5th_arg": "nr_cap_96_3x8hex appended on AT+EPBSEH? read response",
+    "emmc_lock_format": "AT+EMMCHLCK=1,<rat>,<gsm1900>,<arfcn>,<cellid>[,<lock_mode_0_or_3>] | AT+EMMCHLCK=0",
+    "emmc_lock_internal_modes": [
+      "AT+EMMCHLCK=2",
+      "AT+EMMCHLCK=3"
+    ]
+  },
+  "mtk_at_contracts": {
+    "source": "Clean-room offline RE of LA7-5G libmtk-ril.so and Mifi_lianla.apk (zero OEM bytes or PII)",
+    "e5gopt_bitmask": {
+      "bit0_value": 1,
+      "bit1_sa_switch": 2,
+      "bit2_nsa_switch": 4,
+      "modes": {
+        "1": {
+          "label": "LTE_ONLY",
+          "sa_switch": 0,
+          "nsa_switch": 0
+        },
+        "3": {
+          "label": "SA_ONLY",
+          "sa_switch": 1,
+          "nsa_switch": 0
+        },
+        "5": {
+          "label": "NSA_ONLY",
+          "sa_switch": 0,
+          "nsa_switch": 1
+        },
+        "7": {
+          "label": "SA_NSA",
+          "sa_switch": 1,
+          "nsa_switch": 1
+        }
+      },
+      "unknown_values_in_oem_app": [
+        2,
+        4,
+        6
+      ]
+    },
+    "egreg_eact": {
+      "4096": "LTE",
+      "8192": "LTE",
+      "16384": "NR NSA",
+      "32768": "NR SA"
+    },
+    "ecsq_rat_codes": {
+      "256": "UMTS",
+      "4096": "LTE",
+      "8192": "LTE",
+      "32768": "NR"
+    },
+    "atci_special_commands": {
+      "AT%EURC=0": "sets persist.vendor.service.atci_urc.enable=0, replies '\\r\\nOK\\r\\n'",
+      "AT%EURC=1": "sets persist.vendor.service.atci_urc.enable=1, replies '\\r\\nOK\\r\\n'",
+      "AT%EURC=<invalid>": "replies '\\r\\nERROR\\r\\n' (not +CME ERROR)",
+      "ATV0": "disables verbose response mode (isNumericSet=0)",
+      "ATV1": "enables verbose response mode (isNumericSet=1)"
+    },
+    "cme_error_parsing": {
+      "matcher": "RfxAtResponse::atGetCmeError checks 'ERROR' or '+CME ERROR:' followed by integer token",
+      "observed_formats": [
+        "\r\nERROR\r\n",
+        "\r\n+CME ERROR: 10\r\n",
+        "\r\n+CME ERROR: 14\r\n",
+        "\r\n+CME ERROR: 21\r\n",
+        "\r\n+CME ERROR: 22\r\n",
+        "\r\n+CME ERROR: 50\r\n",
+        "\r\n+CME ERROR: 100\r\n",
+        "\r\n+CME ERROR: 604\r\n"
+      ],
+      "apdu_channel_rules": {
+        "open": "AT+CCHO=\"<aid>\"",
+        "close": "AT+CCHC=<ch> (ch=0 forbidden in RmcCommSimRequestHandler)",
+        "transmit": "AT+CGLA=<ch>,<len>,\"<hex>\" (lowercase and uppercase hex accepted)",
+        "extended_capability_probe": "AT+ECGLA=?"
+      }
+    },
+    "sim_slot_commands": [
+      "AT+ESIMMAP",
+      "AT+ESIMMAP=<slot>",
+      "AT+ESIMPOWER?",
+      "AT+ESIMPOWER=<0|1>",
+      "AT+ESIMAPP=<app>,0",
+      "AT+ESIMS"
+    ]
+  },
+  "kted_contract": {
+    "socket_path": "/data/skte",
+    "socket_type": "AF_UNIX SOCK_STREAM",
+    "owner_uid": 1000,
+    "owner_gid": 2000,
+    "mode_octal": "0664",
+    "listen_backlog": 5,
+    "wire_framing": "2-byte little-endian uint16 length (1..=1024) + ASCII payload (<=8 whitespace tokens); reply is 2-byte LE uint16 length (<=1024) + '<ret> <reply>' or '<ret>'",
+    "cmds_table": [
+      {
+        "name": "exec",
+        "min_args": 1,
+        "behavior": "no-op stub logging command and returning 0"
+      }
+    ],
+    "binder_interface": "com.kte.aidl.kteserver.INativeServer",
+    "binder_uid_gate": 1000,
+    "binder_methods": [
+      "execShell",
+      "execShellReturnRaw",
+      "nativeOpen",
+      "nativeRemove",
+      "setRoPropety",
+      "ktekill"
+    ],
+    "ktecmdexec": {
+      "rc_triggers": [
+        "sys.kte.exec.su",
+        "sys.kte.exec.su1"
+      ],
+      "flags": {
+        "-shcmd=": "runs system(cmd) and updates sys.kte.shcmd.state",
+        "-wifipa=": "PROHIBITED: writes /mnt/vendor/nvdata/APCFG/APRDEB/WIFI calibration; never invoke"
+      }
+    }
+  }
+}

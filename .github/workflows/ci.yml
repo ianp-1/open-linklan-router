@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force_all:
+        description: "Run all scopes regardless of git diff"
+        required: false
+        default: false
+        type: boolean
+      no_cache:
+        description: "Bypass content-addressed tree-SHA stamps"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: "CI (ubuntu-latest)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run repository guard and contract checks
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_PR_TITLE: ${{ github.event.pull_request.title }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CI_FORCE_ALL: ${{ inputs.force_all == true && 'true' || 'false' }}
+          CI_NO_CACHE: ${{ inputs.no_cache == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import yaml" 2>/dev/null; then
+            python3 -m pip install --quiet --break-system-packages pyyaml 2>/dev/null \
+              || python3 -m pip install --quiet pyyaml
+          fi
+          python3 .ci/repo-guard.py --ci
+          python3 .ci/repo-guard.py --self-test
+          node contracts/scripts/validate-contracts.mjs
+          python3 scripts/verify-rc-debloat.py --check-and-self-test
+          node scripts/hil-tailscale.mjs --dry-run --out "${RUNNER_TEMP}/hil-dry-run"
+          node scripts/hil-tailscale.mjs --mode usb-full --dry-run --out "${RUNNER_TEMP}/hil-usb-dry"
+          node scripts/hil-tailscale.mjs --mode usb-full --dry-run --serial 127.0.0.1:5555 --out "${RUNNER_TEMP}/hil-usb-remote-dry"
+          node scripts/audit-dead-code.mjs --ci
+
+      - name: Run iOS static checks
+        run: |
+          set -euo pipefail
+          python3 apps/ios/scripts/gen_xcodeproj.py --check
+          node apps/ios/scripts/test-gen-api-models.mjs
+          OPEN_LINKLAN_CACHE_DIR="${RUNNER_TEMP}/open-linklan-cache" \
+            bash .ci/run-ci.sh --scope ios
+
+      - name: Install Bun and run web checks
+        run: |
+          set -euo pipefail
+          if ! command -v bun >/dev/null 2>&1; then
+            curl -fsSL https://bun.sh/install | bash -s "bun-v1.2.15"
+            export PATH="${HOME}/.bun/bin:${PATH}"
+            echo "${HOME}/.bun/bin" >> "${GITHUB_PATH}"
+          fi
+          bun install --cwd apps/web --frozen-lockfile
+          bun run --cwd apps/web lint
+          bun run --cwd apps/web typecheck
+          bun run --cwd apps/web test
+          bun run --cwd apps/web build
+
+      - name: Run Rust workspace checks
+        env:
+          LINKLAN_SKIP_WEB_DIST: "1"
+        run: |
+          set -euo pipefail
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+
+      - name: Run formal verification (if TLA+ jar available)
+        run: |
+          set -euo pipefail
+          export OPEN_LINKLAN_CACHE_DIR="${RUNNER_TEMP}/open-linklan-cache"
+          if command -v java >/dev/null 2>&1; then
+            bash .ci/run-ci.sh --scope formal
+          else
+            echo "::notice::Java not available on runner; skipping formal scope."
+          fi
+
+      - name: Upload verification artifacts (if present)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-verify
+          path: |
+            .audit/verify/full-sim
+            .audit/verify/ceiling
+          retention-days: 7
+          if-no-files-found: ignore

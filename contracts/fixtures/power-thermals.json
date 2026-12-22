@@ -1,0 +1,15 @@
+{
+  "thresholds": {"elevated_c": 65.0, "hot_c": 80.0},
+  "highest_temp_c": 53.6,
+  "overall_severity": "normal",
+  "zones": [
+    {"zone_id":3,"key":"mtktsbtsnrpa","label":"5G NR PA","temp_c":53.6,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":true},
+    {"zone_id":4,"key":"mtktscpu","label":"CPU","temp_c":48.2,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":2,"key":"mtktsbtsmdpa","label":"Modem PA","temp_c":46.1,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":7,"key":"mtktswmt","label":"Wi-Fi / BT","temp_c":41.4,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":1,"key":"mtktsAP","label":"AP SoC","temp_c":39.8,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":6,"key":"mtktspmic","label":"PMIC","temp_c":38.5,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":22,"key":"mtktscharger","label":"Charger IC","temp_c":35.1,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false},
+    {"zone_id":0,"key":"mtktsbattery","label":"Battery","temp_c":32.2,"elevated_c":65.0,"hot_c":80.0,"severity":"normal","highlight":false}
+  ]
+}

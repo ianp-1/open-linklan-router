@@ -1,0 +1,54 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.jks
+*.keystore
+*.age
+*.kdbx
+
+# Temp & cache
+.cache/
+tmp/
+*.tmp
+*.log
+
+# Web & Node/Bun build outputs
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Impeccable local consent/state
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+
+# Verification proof artifacts
+.audit/
+
+# Rust
+/target/
+
