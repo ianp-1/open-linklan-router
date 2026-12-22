@@ -214,7 +214,7 @@ mod tests {
     use crate::httpd::spawn_test_server;
     use crate::test_support::test_app_state;
 
-    async fn enable_test_otel(state: &crate::AppState) {
+    async fn enable_test_otel(state: &crate::state::AppState) {
         let cfg_path = state.args.data_dir.join("config.toml");
         state
             .otel
