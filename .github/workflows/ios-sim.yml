@@ -53,34 +53,68 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          NEWEST_XCODE27="$(ls -d /Applications/Xcode_27*.app/Contents/Developer 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$NEWEST_XCODE27" ]; then
+            export DEVELOPER_DIR="$NEWEST_XCODE27"
+            echo "DEVELOPER_DIR=$NEWEST_XCODE27" >> "$GITHUB_ENV"
+          fi
           xcodebuild -version
           python3 --version
           python3 apps/ios/scripts/gen_xcodeproj.py --check
 
           OVERRIDE_UDID="${INPUT_SIM_UDID:-${VAR_SIM_UDID:-}}"
-          if [ -n "$OVERRIDE_UDID" ]; then
-            if [[ ! "$OVERRIDE_UDID" =~ ^[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}$ ]]; then
-              echo "::error::Invalid Simulator UDID format: ${OVERRIDE_UDID}" >&2
-              exit 2
-            fi
-            SIM_UDID="$OVERRIDE_UDID"
-          else
-            SIM_UDID="$(xcrun simctl list devices booted | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
-            if [ -z "$SIM_UDID" ]; then
-              SIM_UDID="$(xcrun simctl list devices available | grep -E 'iPhone 16( Pro)?' | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
-            fi
-            if [ -z "$SIM_UDID" ]; then
-              SIM_UDID="$(xcrun simctl list devices available | grep 'iPhone ' | sed -n 's/.*(\([0-9A-F-]\{36\}\)).*/\1/p' | head -n 1 || true)"
-            fi
+          if [ -n "$OVERRIDE_UDID" ] && [[ ! "$OVERRIDE_UDID" =~ ^[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}$ ]]; then
+            echo "::error::Invalid Simulator UDID format: ${OVERRIDE_UDID}" >&2
+            exit 2
           fi
 
-          if [ -z "$SIM_UDID" ]; then
-            echo "::error::No available iOS Simulator UDID found on runner." >&2
-            exit 1
-          fi
+          python3 - "$OVERRIDE_UDID" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, subprocess, sys
 
-          echo "Resolved Simulator UDID: ${SIM_UDID}"
-          printf 'udid=%s\n' "$SIM_UDID" >> "$GITHUB_OUTPUT"
+          override = sys.argv[1].strip()
+          runtimes_raw = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"], text=True))
+          devices_raw = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True))
+
+          ios_versions = {}
+          for rt in runtimes_raw.get("runtimes", []):
+              ident = rt.get("identifier", "")
+              if "iOS" in ident and rt.get("isAvailable", False):
+                  ios_versions[ident] = rt.get("version", "")
+
+          def ver_key(v):
+              return tuple(int(x) for x in re.findall(r"\d+", v))
+
+          candidates = []
+          for rt_id, devs in devices_raw.get("devices", {}).items():
+              if rt_id not in ios_versions:
+                  continue
+              ver = ios_versions[rt_id]
+              for d in devs:
+                  if not d.get("isAvailable", False):
+                      continue
+                  udid = d.get("udid", "")
+                  name = d.get("name", "")
+                  if override and udid.lower() == override.lower():
+                      print(f"udid={udid}")
+                      print(f"os_version={ver}")
+                      sys.exit(0)
+                  if "iPhone" in name:
+                      booted = 1 if d.get("state") == "Booted" else 0
+                      candidates.append((booted, ver_key(ver), name, udid, ver))
+
+          if override:
+              print(f"::error::Override Simulator UDID not found among available iOS runtimes: {override}", file=sys.stderr)
+              sys.exit(2)
+          if not candidates:
+              print("::error::No available iPhone Simulator found on runner.", file=sys.stderr)
+              sys.exit(1)
+
+          candidates.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+          _, _, name, udid, ver = candidates[0]
+          print(f"Resolved Simulator: {name} (iOS {ver}, {udid})", file=sys.stderr)
+          print(f"udid={udid}")
+          print(f"os_version={ver}")
+          PY
 
       - name: Boot Simulator
         env:
@@ -94,6 +128,7 @@ jobs:
       - name: Run xcodebuild test
         env:
           SIM_UDID: ${{ steps.sim.outputs.udid }}
+          SIM_OS: ${{ steps.sim.outputs.os_version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -103,6 +138,12 @@ jobs:
           mkdir -p "$DERIVED_DATA" "$RESULTS_DIR"
           rm -rf "$XCRESULT"
 
+          TARGET_OVERRIDE=()
+          if [ -n "${SIM_OS:-}" ]; then
+            TARGET_OVERRIDE+=("IPHONEOS_DEPLOYMENT_TARGET=${SIM_OS}")
+            echo "Running simulator tests with IPHONEOS_DEPLOYMENT_TARGET=${SIM_OS}"
+          fi
+
           xcodebuild test \
             -project apps/ios/OpenLinklan.xcodeproj \
             -scheme OpenLinklan \
@@ -110,6 +151,7 @@ jobs:
             -derivedDataPath "$DERIVED_DATA" \
             -resultBundlePath "$XCRESULT" \
             -parallel-testing-enabled NO \
+            "${TARGET_OVERRIDE[@]}" \
             COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee "${RESULTS_DIR}/xcodebuild-test.log"
 
