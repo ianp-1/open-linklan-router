@@ -214,10 +214,34 @@ mod tests {
     use crate::httpd::spawn_test_server;
     use crate::test_support::test_app_state;
 
+    async fn enable_test_otel(state: &crate::AppState) {
+        let cfg_path = state.args.data_dir.join("config.toml");
+        state
+            .otel
+            .update_config(
+                crate::types::ObservabilityUpdateRequest {
+                    enabled: true,
+                    endpoint: "https://otel.example.com".to_string(),
+                    service_name: Some("linklan-test".to_string()),
+                    traces_enabled: true,
+                    logs_enabled: true,
+                    metrics_enabled: true,
+                    log_level: crate::types::ObservabilityLogLevel::Info,
+                    metrics_interval_s: 60,
+                    headers: None,
+                },
+                &state.config,
+                &cfg_path,
+            )
+            .await
+            .unwrap();
+    }
+
     #[tokio::test]
     async fn observability_routes_mask_headers_and_attach_trace_headers() {
         let tmp = tempfile::tempdir().unwrap();
         let (state, tokens) = test_app_state(tmp.path());
+        enable_test_otel(&state).await;
         let (base, handle) = spawn_test_server(state).await;
         let client = reqwest::Client::builder().no_proxy().build().unwrap();
 
@@ -358,6 +382,7 @@ mod tests {
     async fn error_detail_propagates_to_span_and_log_attrs() {
         let tmp = tempfile::tempdir().unwrap();
         let (state, _tokens) = test_app_state(tmp.path());
+        enable_test_otel(&state).await;
         let otel_handle = state.otel.clone();
         let logs_handle = state.logs.clone();
         let (base, handle) = spawn_test_server(state).await;

@@ -138,12 +138,6 @@ jobs:
           mkdir -p "$DERIVED_DATA" "$RESULTS_DIR"
           rm -rf "$XCRESULT"
 
-          TARGET_OVERRIDE=()
-          if [ -n "${SIM_OS:-}" ]; then
-            TARGET_OVERRIDE+=("IPHONEOS_DEPLOYMENT_TARGET=${SIM_OS}")
-            echo "Running simulator tests with IPHONEOS_DEPLOYMENT_TARGET=${SIM_OS}"
-          fi
-
           xcodebuild test \
             -project apps/ios/OpenLinklan.xcodeproj \
             -scheme OpenLinklan \
@@ -151,7 +145,6 @@ jobs:
             -derivedDataPath "$DERIVED_DATA" \
             -resultBundlePath "$XCRESULT" \
             -parallel-testing-enabled NO \
-            "${TARGET_OVERRIDE[@]}" \
             COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee "${RESULTS_DIR}/xcodebuild-test.log"
 

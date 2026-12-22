@@ -299,7 +299,9 @@ async fn default_info_level_filters_debug_and_explicit_debug_accepts_all() {
 async fn flush_once_chunks_logs_and_spans_at_128_and_gzips_large_bodies() {
     let (endpoint, mut rx) = spawn_mock_collector().await;
     let args = CliArgs::parse_from(["linklan-agent", "--otlp-endpoint", &endpoint]);
-    let cfg = AgentConfig::default();
+    let mut cfg = AgentConfig::default();
+    cfg.observability.enabled = true;
+    cfg.observability.endpoint = "https://otel.example.com".to_string();
     let otel = OtelExporter::new(&args, &cfg, BinRunner::new("/system/bin"));
 
     for i in 0..260 {
@@ -479,7 +481,9 @@ fn metric_alert_tracker_applies_hysteresis_and_transitions() {
         "--otlp-endpoint",
         "https://otel.example.com",
     ]);
-    let cfg = AgentConfig::default();
+    let mut cfg = AgentConfig::default();
+    cfg.observability.enabled = true;
+    cfg.observability.endpoint = "https://otel.example.com".to_string();
     let otel = OtelExporter::new(&args, &cfg, BinRunner::new("/system/bin"));
     let mk_therm = |cpu_c: f64| PowerThermalsStatus {
         thresholds: ThermalThresholds {
@@ -640,7 +644,9 @@ async fn lazy_queues_start_empty_and_shrink_when_disabled() {
     let dir = tempfile::tempdir().unwrap();
     let cfg_path = dir.path().join("config.toml");
     let args = CliArgs::parse_from(["linklan-agent", "--data-dir", dir.path().to_str().unwrap()]);
-    let cfg = AgentConfig::default();
+    let mut cfg = AgentConfig::default();
+    cfg.observability.enabled = true;
+    cfg.observability.endpoint = "https://otel.example.com".to_string();
     let otel = OtelExporter::new(&args, &cfg, BinRunner::new("/system/bin"));
     let cfg_lock = std::sync::Arc::new(tokio::sync::RwLock::new(cfg));
 

@@ -19,7 +19,7 @@ SCHEME_PATH = PROJECT_DIR / "xcshareddata" / "xcschemes" / "OpenLinklan.xcscheme
 def read_marketing_version() -> str:
     return VERSION_FILE.read_text(encoding="utf-8").strip()
 
-DEPLOYMENT_TARGET = "27.0"
+DEPLOYMENT_TARGET = "26.0"
 SWIFT_VERSION = "6.0"
 BUNDLE_ID_APP = "com.openlinklan.ios"
 BUNDLE_ID_WIDGETS = "com.openlinklan.ios.widgets"
@@ -320,7 +320,7 @@ def check_outputs() -> int:
     if "XCRemoteSwiftPackageReference" in expected[PBXPROJ_PATH]:
         print("ERROR: External SPM references are forbidden.", file=sys.stderr)
         return 1
-    print("gen_xcodeproj check passed (objectVersion=77, iOS 27.0, Swift 6.0, 0 SPM deps).")
+    print("gen_xcodeproj check passed (objectVersion=77, iOS 26.0, Swift 6.0, 0 SPM deps).")
     return 0
 
 
